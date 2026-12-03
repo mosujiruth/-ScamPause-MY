@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><title>Results – ScamPause MY</title></head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a><button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button><nav class="main" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="index.html#guide">Safety Guide</a></nav></div></header>
+<main><div class="wrap"><section>
+ <div id="empty" hidden><h1 style="font-size:2.2rem">No results yet</h1><p>Scan a message first and your results will appear here. Results stay in this tab for 15 minutes and are cleared when you close it.</p><a class="btn" href="scanner.html">Scan a message</a></div>
+ <div id="results" hidden>
+  <p data-demo class="demo" hidden>Demo mode: results come from simple built-in rules, not the real backend.</p>
+  <div class="summary">
+   <div class="score"><span id="score">0</span><small>/10</small></div>
+   <div><p class="level" id="level"></p><div class="meter" id="meter" aria-hidden="true"></div><p id="meterText" style="margin:0;color:var(--muted)"></p><p id="pred" style="margin:.6em 0 0"></p></div>
+  </div>
+  <div class="panel mapbox"><h2>Scam Pressure Map</h2>
+   <div class="mapwrap">
+    <div><svg id="ring" viewBox="0 0 480 400" role="group" aria-label="Scam Pressure Map: seven manipulation tactics"></svg><p class="hint">Select a highlighted segment to see its phrases in your message.</p></div>
+    <div class="tactics" id="tactics"></div>
+   </div>
+  </div>
+  <div class="two">
+   <div class="panel" id="msgPanel"><h2>Your message</h2><p class="note" id="maskedNote" hidden>IC-like or card-like numbers were hidden before analysis.</p><div class="msgbox" id="msgBox"></div><p class="note" id="notFound" hidden style="margin-top:12px"></p></div>
+   <div class="panel"><h2>What to do now</h2><ul class="list" id="actions"></ul></div>
+  </div>
+  <h2 style="margin-top:40px">Why this level</h2>
+  <ul class="list" id="indicators"></ul>
+  <div class="mount" id="safety-checklist"></div>
+  <div class="mount" id="trusted-circle"></div>
+  <div class="row" style="margin-top:32px"><a class="btn" id="again" href="scanner.html">Scan another message</a><button class="btn ghost" id="clear" type="button">Clear this result</button></div>
+ </div>
+</section></div></main>
+<footer><div class="wrap">ScamPause MY is a student prototype. The concern score is a rough guide, not proof that a message is or isn’t a scam.</div></footer>
+<script src="js/main.js"></script><script src="js/api.js"></script><script src="js/results.js"></script></body></html>
