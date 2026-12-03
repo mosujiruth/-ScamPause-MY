@@ -1,0 +1,23 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Sensitive configuration
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Testing cache
+.pytest_cache/
+
+# Raw and processed datasets
+backend/data/raw/*
+backend/data/processed/*
+backend/data/annotated/*
