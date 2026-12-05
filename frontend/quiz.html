@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <title>Quick Quiz – ScamPause MY</title>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="pause-before-pay.html">Pause Before Pay</a>
+      <a href="trusted-circle.html">Trusted Circle</a>
+      <a href="challenge.html" aria-current="page">Challenge</a>
+      <a href="index.html#guide">Safety Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="quiz-main">
+  <section class="quiz-hero">
+    <div class="wrap">
+      <a class="back-link" href="challenge.html">← Back to ScamPause Challenge</a>
+      <p class="eyebrow">SCAMPAUSE CHALLENGE · MODE 01</p>
+      <h1>Quick Quiz</h1>
+      <p class="lede">Build your scam-awareness skills with 10 short questions. Learn from every answer, not just your score.</p>
+      <div class="quiz-safety-note"><strong>Learning mode:</strong> No timer, no pressure and no personal information required.</div>
+    </div>
+  </section>
+
+  <section class="quiz-section">
+    <div class="wrap">
+      <section class="quiz-panel quiz-setup" id="quiz-setup" aria-labelledby="quiz-setup-title">
+        <p class="eyebrow">READY WHEN YOU ARE</p>
+        <h2 id="quiz-setup-title">Choose your quiz language</h2>
+        <p class="quiz-muted">The question set covers suspicious links, OTP safety, urgency, impersonation, payments and risk assessment.</p>
+        <label for="quiz-language">Language / Bahasa</label>
+        <select id="quiz-language">
+          <option value="en">English</option>
+          <option value="ms">Bahasa Melayu</option>
+        </select>
+        <div class="quiz-setup-footer">
+          <span>10 questions · 1 point each · Explanations included</span>
+          <button class="btn" id="quiz-start" type="button">Start quiz</button>
+        </div>
+      </section>
+
+      <section class="quiz-panel quiz-play" id="quiz-play" hidden aria-labelledby="quiz-question">
+        <div class="quiz-topline">
+          <span class="quiz-category" id="quiz-category">Credential safety</span>
+          <span id="question-number">1 / 10</span>
+        </div>
+        <div class="quiz-progress-meta"><span id="quiz-progress-text">Question 1 of 10</span><span>ScamPause Challenge</span></div>
+        <div class="quiz-progress"><span id="quiz-progress-fill"></span></div>
+        <h2 id="quiz-question" class="quiz-question">Question appears here</h2>
+        <div id="quiz-options" class="quiz-options" aria-label="Answer options"></div>
+        <section class="quiz-feedback" id="quiz-feedback" hidden aria-live="polite">
+          <h3 id="feedback-title">Correct!</h3>
+          <p id="feedback-text"></p>
+        </section>
+        <div class="quiz-next-row">
+          <button class="btn" id="quiz-next" type="button" hidden>Next question</button>
+        </div>
+      </section>
+
+      <section class="quiz-panel quiz-results" id="quiz-results" hidden aria-labelledby="quiz-results-title">
+        <p class="eyebrow">QUIZ COMPLETED</p>
+        <h2 id="quiz-results-title">Your learning score</h2>
+        <div class="quiz-final-score">
+          <strong><span id="final-score">0</span>/<span id="final-total">10</span></strong>
+          <span id="final-percent">0%</span>
+        </div>
+        <p id="final-message" class="quiz-final-message"></p>
+        <h3>Review your answers</h3>
+        <div id="quiz-review" class="quiz-review"></div>
+        <div class="quiz-result-actions">
+          <button class="btn" id="quiz-retry" type="button">Try another round</button>
+          <a class="btn ghost" href="challenge.html">Back to Challenge</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">ScamPause MY Quick Quiz is an educational prototype. An automated score is not a guarantee that a message is safe or fraudulent.</div></footer>
+<script src="js/main.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

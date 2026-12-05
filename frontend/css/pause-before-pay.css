@@ -1,0 +1,57 @@
+.pause-hero{padding:58px 0;background:linear-gradient(135deg,#fff4d9 0%,#f6f7f9 58%,#eaf3ef 100%)}
+.pause-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.pause-hero .lede{max-width:60ch;margin-bottom:22px}
+.pause-hero-card{min-height:270px;border-radius:16px;padding:28px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 16px 38px rgba(19,35,63,.13)}
+.pause-symbol{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--ink);font:800 3.2rem var(--head);margin-bottom:auto}
+.pause-hero-card h2{margin-top:28px}
+.pause-hero-card p{color:#d6deeb;margin-bottom:0}
+.pause-content{padding-top:42px}
+.pause-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:24px;align-items:start}
+.pause-main-column,.pause-side-column{display:grid;gap:20px}
+.section-heading{margin-bottom:18px}
+.section-heading .lede{margin-bottom:0}
+.situation-panel{padding:20px 22px}
+.situation-panel select{margin-top:4px}
+.field-hint{font-size:.93rem;color:var(--muted);margin:8px 0 0}
+.checklist-panel{padding:24px}
+.checklist-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.checklist-heading h2{margin-bottom:5px}
+.checklist-count{white-space:nowrap;border-radius:999px;background:var(--amber-bg);padding:6px 11px;font-size:.85rem;font-weight:700}
+.progress-track{height:10px;border-radius:999px;background:#e8ebf1;overflow:hidden;margin:18px 0 20px}
+.progress-track span{display:block;width:0;height:100%;background:var(--green);border-radius:999px;transition:width .2s ease}
+.checklist-items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist-item{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.checklist-item:has(input:checked){border-color:#9acdb9;background:#f4fbf7}
+.checklist-item input{width:19px;height:19px;margin:3px 0 0;accent-color:var(--green);cursor:pointer}
+.checklist-item label{margin:0;cursor:pointer}
+.checklist-item strong{display:block;margin-bottom:3px}
+.checklist-item small{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;font-weight:400}
+.completion-message{display:grid;gap:4px;margin-top:16px;padding:14px 16px;border-radius:9px;background:var(--green-bg);color:#105c45}
+.completion-message span{font-size:.9rem}
+.checklist-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.checklist-actions .btn{min-width:150px}
+.privacy-note{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+.scan-context{border-left:5px solid var(--amber)}
+.scan-context h3,.red-flags h3,.help-panel h3{margin-bottom:8px}
+.scan-context p:not(.eyebrow){color:var(--muted)}
+.scan-tactic-list{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.scan-tactic-list .chip{margin:0}
+.scan-level{display:inline-block;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.scan-level.high{background:var(--red-bg);color:var(--red)}
+.scan-level.mid{background:var(--amber-bg);color:#765000}
+.scan-level.low{background:var(--green-bg);color:var(--green)}
+.text-link{font-weight:700;color:var(--ink)}
+.red-flags ul{padding-left:20px;margin:12px 0 0;color:var(--muted)}
+.red-flags li{margin:8px 0}
+.help-panel{padding:22px;border-radius:12px;background:#eaf0f8;border:1px solid #d8e0ed}
+.help-panel p{color:var(--muted)}
+.help-panel .btn{display:block;text-align:center}
+.pause-bottom-note{padding:22px 0;background:#fff8e6;border-top:1px solid #f0dfb4;border-bottom:1px solid #f0dfb4;color:#5f4a1b}
+@media(max-width:850px){.pause-hero-grid,.pause-layout{grid-template-columns:1fr}.pause-hero-card{min-height:220px}.pause-side-column{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pause-hero{padding:38px 0}.pause-side-column{grid-template-columns:1fr}.checklist-panel{padding:18px}.checklist-heading{display:block}.checklist-count{display:inline-block;margin-top:8px}.checklist-actions{display:grid}.checklist-actions .btn{width:100%}}
+
+/* Results-page entry point for Feature 4 */
+.safety-entry{margin-top:26px;border-left:5px solid var(--amber);padding:24px}
+.safety-entry .eyebrow{margin-bottom:8px}
+.safety-entry p:not(.eyebrow){color:var(--muted)}
+.safety-entry .btn{margin-top:6px}
