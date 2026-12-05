@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pause-before-pay.css">
+  <title>Pause Before You Pay – ScamPause MY</title>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="pause-before-pay.html" aria-current="page">Pause Before Pay</a><a href="trusted-circle.html">Trusted Circle</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="index.html#guide">Safety Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="pause-hero">
+    <div class="wrap pause-hero-grid">
+      <div>
+        <p class="eyebrow">FEATURE 04 · YOUR SAFETY CHECK</p>
+        <h1>Pause before you pay.</h1>
+        <p class="lede">Before sending money, sharing details or following an urgent request, use this checklist to slow down and verify what is happening.</p>
+        <div class="row">
+          <a class="btn" href="#checklist-start">Start the safety check</a>
+          <a class="btn ghost" href="scanner.html">Scan a message first</a>
+        </div>
+      </div>
+      <div class="pause-hero-card">
+        <div class="pause-symbol" aria-hidden="true">Ⅱ</div>
+        <h2>Stop. Check. Verify.</h2>
+        <p>A few careful checks can help you avoid rushed decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pause-content" id="checklist-start">
+    <div class="wrap pause-layout">
+      <div class="pause-main-column">
+        <div class="section-heading">
+          <p class="eyebrow">PERSONALISED CHECKLIST</p>
+          <h2>What are you about to do?</h2>
+          <p class="lede">Choose the situation that best matches your decision. The checklist will adjust to the type of request.</p>
+        </div>
+
+        <div class="panel situation-panel">
+          <label for="situation">Choose a situation</label>
+          <select id="situation">
+            <option value="general">I'm not sure / Something feels suspicious</option>
+            <option value="bank">A bank, account or OTP request</option>
+            <option value="job">A job, part-time work or earning opportunity</option>
+            <option value="parcel">A parcel, delivery or customs message</option>
+            <option value="shopping">An online purchase or marketplace seller</option>
+            <option value="prize">A prize, reward or investment opportunity</option>
+            <option value="authority">A message from someone claiming to be an authority</option>
+          </select>
+          <p class="field-hint" id="situation-hint">Use the general checklist if you are unsure what kind of request you received.</p>
+        </div>
+
+        <div class="panel checklist-panel">
+          <div class="checklist-heading">
+            <div>
+              <p class="eyebrow">YOUR ACTION PLAN</p>
+              <h2 id="checklist-title">General safety check</h2>
+              <p id="checklist-description" class="field-hint">Start with these checks before you respond or take action.</p>
+            </div>
+            <span class="checklist-count" id="checklist-count">0 / 5 checked</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checklist-progress">
+            <span id="checklist-progress-fill"></span>
+          </div>
+          <ul class="checklist-items" id="checklist-items" aria-label="Safety checklist"></ul>
+          <div class="completion-message" id="completion-message" role="status" hidden>
+            <strong>You've completed the checklist.</strong>
+            <span>That does not prove the request is legitimate. Only proceed after you have independently verified it.</span>
+          </div>
+          <div class="checklist-actions">
+            <button class="btn" id="copy-checklist" type="button">Copy checklist</button>
+            <button class="btn ghost" id="reset-checklist" type="button">Reset checks</button>
+          </div>
+          <p class="privacy-note">Your checklist selections stay in this browser page. This prototype does not upload them or send them to anyone.</p>
+        </div>
+      </div>
+
+      <aside class="pause-side-column">
+        <div class="scan-context panel" id="scan-context" hidden>
+          <p class="eyebrow">FROM YOUR LATEST SCAN</p>
+          <h3 id="scan-context-title">Scan result</h3>
+          <p id="scan-context-copy"></p>
+          <div class="scan-tactic-list" id="scan-tactics"></div>
+          <a class="text-link" href="results.html">Return to scan results</a>
+        </div>
+
+        <div class="red-flags panel">
+          <p class="eyebrow">WATCH OUT FOR</p>
+          <h3>Pressure is a warning sign</h3>
+          <ul>
+            <li>“Act now or your account will be blocked.”</li>
+            <li>“Pay a small fee to release your prize.”</li>
+            <li>“Do not tell your family or the bank.”</li>
+            <li>“Share your OTP to verify your identity.”</li>
+          </ul>
+        </div>
+
+        <div class="help-panel">
+          <h3>Still unsure?</h3>
+          <p>Stop the conversation for now. Ask someone you trust to review the request, or scan the message before deciding.</p>
+          <a class="btn ghost" href="scanner.html">Scan a suspicious message</a>
+          <a class="btn" href="trusted-circle.html">Ask someone I trust</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pause-bottom-note">
+    <div class="wrap">
+      <strong>Remember:</strong> completing this checklist is not a guarantee that an offer, seller or message is safe. Verify through a separate official channel before paying or sharing personal information.
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">ScamPause MY is a student prototype. This checklist is educational guidance and does not verify a sender, seller or transaction.</div></footer>
+<script src="js/main.js"></script>
+<script src="js/pause-before-pay.js"></script>
+</body>
+</html>

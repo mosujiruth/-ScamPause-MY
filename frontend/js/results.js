@@ -77,6 +77,34 @@
     el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
   });
 
+  // Feature 4: guide users from their analysis to the situation-specific safety checklist.
+  const safetyMount = $("safety-checklist");
+  if (safetyMount) {
+    const detectedNames = TACTICS.filter(t => found[t.key]).map(t => t.label);
+    const contextText = level.cls === "high"
+      ? "This result is high concern. Do not pay, click links or share private details until you have independently verified the request."
+      : level.cls === "mid"
+        ? "This result needs verification. Pause and check the request through a separate official channel before acting."
+        : "No strong warning was reported, but a low-concern result does not prove that a request is safe.";
+    safetyMount.className = "panel safety-entry";
+    safetyMount.innerHTML = '<div><p class="eyebrow">FEATURE 04 · PAUSE BEFORE YOU PAY</p><h2>Take a safety check before acting</h2><p>' + esc(contextText) + '</p>' +
+      (detectedNames.length ? '<div class="scan-tactic-list">' + detectedNames.map(name => '<span class="chip">' + esc(name) + '</span>').join("") + '</div>' : '') +
+      '<a class="btn" href="pause-before-pay.html">Open my safety checklist</a></div>';
+  }
+
+
+  // Feature 5: prepare a privacy-conscious second-opinion report from the scan summary.
+  // The original message is not included in the report by default.
+  const trustedMount = $("trusted-circle");
+  if (trustedMount) {
+    trustedMount.className = "panel safety-entry trusted-entry";
+    trustedMount.innerHTML =
+      '<div><p class="eyebrow">FEATURE 05 · TRUSTED CIRCLE</p>' +
+      '<h2>Would a second opinion help?</h2>' +
+      '<p>Prepare a short scan summary and ask someone you trust to help verify the request. Your original message is not included automatically.</p>' +
+      '<a class="btn" href="trusted-circle.html">Prepare a Trusted Circle report</a></div>';
+  }
+
   // Hook for Division 3 (checklist, Trusted Circle): use SP.onResult(fn) or listen for "scampause:result"
   const detail = { result: r, message, level, tactics: Object.keys(found), masked: !!s.masked };
   window.SP.ready = detail; window.SP.result = r; window.SP.message = message;

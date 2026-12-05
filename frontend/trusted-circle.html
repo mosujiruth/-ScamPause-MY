@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/trusted-circle.css">
+  <title>Trusted Circle – ScamPause MY</title>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="pause-before-pay.html">Pause Before Pay</a>
+      <a href="trusted-circle.html" aria-current="page">Trusted Circle</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="index.html#guide">Safety Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="trusted-hero">
+    <div class="wrap trusted-hero-grid">
+      <div>
+        <p class="eyebrow">FEATURE 05 · TRUSTED CIRCLE</p>
+        <h1>A second opinion can help you pause.</h1>
+        <p class="lede">Prepare a clear summary of your latest ScamPause MY scan and ask someone you trust to help review the request before you act.</p>
+        <div class="row">
+          <a class="btn" href="#trusted-workspace">Prepare a report</a>
+          <a class="btn ghost" href="scanner.html">Scan a message</a>
+        </div>
+      </div>
+      <div class="trusted-hero-card">
+        <div class="trusted-people" aria-hidden="true">
+          <span>F</span><span>友</span><span>✓</span>
+        </div>
+        <h2>Pause. Share. Verify.</h2>
+        <p>Talk it through with a trusted person before sending money or sharing private information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="trusted-workspace">
+    <div class="wrap">
+      <div id="trusted-empty" class="panel trusted-empty" hidden>
+        <p class="eyebrow">NO RECENT SCAN FOUND</p>
+        <h2>Scan a message before preparing your report.</h2>
+        <p>Your latest scan result is kept in this browser tab for a limited time. Run a scan first, then return here to create a second-opinion summary.</p>
+        <a class="btn" href="scanner.html">Scan a suspicious message</a>
+      </div>
+
+      <div id="trusted-app" hidden>
+        <div class="trusted-summary panel">
+          <div class="trusted-summary-heading">
+            <div>
+              <p class="eyebrow">LATEST SCAN SUMMARY</p>
+              <h2>What ScamPause MY found</h2>
+              <p class="trusted-muted">This is a summary only. Your original message is not shown or added to the report.</p>
+            </div>
+            <div class="trusted-score">
+              <strong id="tc-score">0</strong>
+              <span>/10 concern score</span>
+            </div>
+          </div>
+          <div class="trusted-summary-meta">
+            <span id="tc-level" class="trusted-level">Needs verification</span>
+            <span id="tc-tactic-count" class="trusted-muted">0 tactics listed</span>
+          </div>
+          <div id="tc-tactics" class="trusted-tactics" aria-label="Detected tactics"></div>
+        </div>
+
+        <div class="trusted-columns">
+          <section class="panel trusted-form-panel">
+            <p class="eyebrow">STEP 01 · ADD YOUR QUESTION</p>
+            <h2>What would you like help checking?</h2>
+            <p class="trusted-muted">For example: “Can you help me check whether this job offer and registration fee are genuine?”</p>
+            <label for="tc-question">Your question (optional)</label>
+            <textarea id="tc-question" maxlength="400" rows="5" placeholder="Tell your trusted person what you are unsure about. Do not include passwords, OTPs, identity numbers or banking details."></textarea>
+            <div class="trusted-field-meta"><span>Keep it brief and avoid sensitive information.</span><span id="tc-question-count">0 / 400</span></div>
+            <button class="btn" id="tc-generate" type="button">Generate second-opinion report</button>
+          </section>
+
+          <section class="panel trusted-check-panel">
+            <p class="eyebrow">SCAN RECOMMENDATIONS</p>
+            <h2>Useful points to review</h2>
+            <p class="trusted-muted">These are suggestions from the scan, not proof that a message is fraudulent.</p>
+            <ul id="tc-recommendations" class="trusted-recommendations"></ul>
+          </section>
+        </div>
+
+        <section class="panel trusted-report-panel" id="tc-report-panel" hidden>
+          <p class="eyebrow">STEP 02 · REVIEW BEFORE SHARING</p>
+          <h2>Your second-opinion report</h2>
+          <p class="trusted-muted">Review and edit the report before copying or sharing it. The original message is excluded by default.</p>
+          <label for="tc-report">Report preview</label>
+          <textarea id="tc-report" rows="13" maxlength="3000" spellcheck="true"></textarea>
+          <label class="trusted-consent">
+            <input type="checkbox" id="tc-consent">
+            <span>I have reviewed this report, checked that it contains no passwords, OTPs, identity numbers or banking details, and choose to share it with someone I trust.</span>
+          </label>
+          <div class="trusted-actions">
+            <button class="btn" id="tc-copy" type="button" disabled>Copy report</button>
+            <button class="btn ghost" id="tc-share" type="button" disabled>Share report</button>
+            <button class="btn text-button" id="tc-clear" type="button">Clear report</button>
+          </div>
+          <p id="tc-status" class="trusted-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="trusted-privacy">
+          <strong>Your privacy matters.</strong>
+          <p>The report is prepared in this page only. ScamPause MY does not automatically send it, collect a contact list or upload the report. Sharing happens only when you choose Copy or Share. Your original scanned message is not included automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">ScamPause MY is a student prototype. A second opinion and an automated scan can help you pause, but always verify through an independent official channel.</div></footer>
+<script src="js/main.js"></script>
+<script src="js/trusted-circle.js"></script>
+</body>
+</html>
