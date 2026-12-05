@@ -1,0 +1,16 @@
+@media(max-width:820px){
+ .hero,.two,.guide,.steps{grid-template-columns:1fr}
+ .hero{padding:36px 0}
+ .summary{grid-template-columns:1fr;gap:12px}
+ .score{font-size:3.4rem}
+}
+@media(max-width:700px){
+ .menu-btn{display:block}
+ nav.main{display:none;position:absolute;left:0;right:0;top:64px;background:var(--ink);flex-direction:column;padding:8px 20px 16px;z-index:10}
+ nav.main.open{display:flex}
+ .site{position:relative}
+ section{padding:32px 0}
+ .panel{padding:16px}
+ .btn{width:100%;text-align:center}
+}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}}

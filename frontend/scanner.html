@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><title>Scan a message – ScamPause MY</title></head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a><button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button><nav class="main" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="scanner.html">Scanner</a><a href="index.html#guide">Safety Guide</a></nav></div></header>
+<main><div class="wrap"><section>
+ <h1 style="font-size:2.2rem">Scan a message</h1>
+ <p id="status" class="pill" hidden></p>
+ <p data-demo class="demo" hidden>Demo mode: results come from simple built-in rules, not the real backend.</p>
+ <form id="form" class="panel" novalidate>
+  <div id="err" class="err" role="alert" hidden></div>
+  <label for="msg">Suspicious message or conversation</label>
+  <textarea id="msg" maxlength="5000" placeholder="Paste the message here"></textarea>
+  <div class="meta"><span id="count">0 / 5000</span><span class="samples">Try an example: <button type="button" data-s="otp">Bank OTP</button> <button type="button" data-s="job">Part-time job</button> <button type="button" data-s="parcel">Parcel (BM)</button></span></div>
+  <label for="lang">Message language</label>
+  <select id="lang"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select>
+  <p class="note" style="margin-top:16px">Don’t paste passwords. IC and card numbers are hidden automatically. Your message is kept only in this browser tab for 15 minutes, and you can clear it from the results page.</p>
+  <div class="row"><button class="btn" id="go" type="submit">Analyse message</button><button class="btn ghost" id="clear" type="button">Clear</button></div>
+ </form>
+</section></div></main>
+<div class="overlay" id="overlay" role="status" aria-live="polite"><div><div class="pausebars"><i></i><i></i></div><h2 id="stat">Reading your message…</h2></div></div>
+<footer><div class="wrap">ScamPause MY is a student prototype. The concern score is a rough guide, not proof that a message is or isn’t a scam.</div></footer>
+<script src="js/main.js"></script><script src="js/api.js"></script><script src="js/scanner.js"></script></body></html>
