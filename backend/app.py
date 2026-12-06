@@ -2,8 +2,22 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
-# Import ScamPause MY Risk Assessment Engine
+# ==========================================
+# IMPORT EXISTING AI INTELLIGENCE
+# ==========================================
+
 from intelligence.risk_assessment import assess_risk
+
+# ==========================================
+# IMPORT SCAMPAUSE CHALLENGE GAME ENGINE
+# ==========================================
+
+from game.quiz_engine import (
+    start_quiz,
+    submit_answer,
+    finish_quiz
+)
+
 
 # ==========================================
 # 1. INITIALISE FLASK APPLICATION
@@ -39,8 +53,7 @@ def build_frontend_fields(message, analysis_result):
     else:
         concern_level = "LOW_CONCERN"
 
-    # Use the final hybrid risk assessment
-    # rather than relying only on Model 1.
+    # Use final hybrid risk assessment
 
     message_prediction = (
         "spam_or_suspicious_like"
@@ -75,8 +88,6 @@ def build_frontend_fields(message, analysis_result):
 
         if not isinstance(matched_text, str) or not matched_text.strip():
             continue
-
-        # Only return evidence actually found in the message.
 
         if matched_text.casefold() not in message.casefold():
             continue
@@ -113,9 +124,6 @@ def build_frontend_fields(message, analysis_result):
         indicators.append({
 
             "type": map_tactic(tactic),
-
-            # Empty when ML detects a tactic without
-            # an exact phrase matched by the rule engine.
 
             "evidence": (
                 tactic_evidence[0]
@@ -161,9 +169,13 @@ def build_frontend_fields(message, analysis_result):
 def health():
 
     return jsonify({
+
         "status": "success",
+
         "message": "ScamPause MY Backend is running!"
+
     }), 200
+
 
 # ==========================================
 # 3. API: MESSAGE ANALYSIS
@@ -175,11 +187,15 @@ def analyze():
     data = request.get_json(silent=True)
 
     # Validate JSON
+
     if not isinstance(data, dict):
 
         return jsonify({
+
             "status": "error",
+
             "message": "Invalid JSON request."
+
         }), 400
 
     message = data.get("message")
@@ -187,60 +203,66 @@ def analyze():
     language = data.get("language", "en")
 
     # Validate message
+
     if not isinstance(message, str) or not message.strip():
 
         return jsonify({
+
             "status": "error",
+
             "message": "Please provide a valid message."
+
         }), 400
 
     message = message.strip()
 
     # Validate message length
+
     if len(message) > 5000:
 
         return jsonify({
+
             "status": "error",
+
             "message": "Message exceeds 5000 characters."
+
         }), 413
 
     # Validate language
+
     if not isinstance(language, str) or language not in ["en", "ms"]:
 
         return jsonify({
+
             "status": "error",
+
             "message": "Unsupported language."
+
         }), 400
 
-    # --------------------------------------
-    # RUN REAL AI AND HYBRID ANALYSIS
-    # --------------------------------------
+    # Run real AI and hybrid analysis
 
     try:
 
         analysis_result = assess_risk(message)
 
-        # ----------------------------------
-        # RETURN FINAL ANALYSIS
-        # ----------------------------------
-
         response = {
 
-    "status": "success",
+            "status": "success",
 
-    "message": "Analysis completed successfully.",
+            "message": "Analysis completed successfully.",
 
-    "analyzed_message": message,
+            "analyzed_message": message,
 
-    "language": language,
+            "language": language,
 
-    # Preserve original backend results
-    **analysis_result,
+            # Preserve original backend results
+            **analysis_result,
 
-    # Add frontend-compatible results
-    **build_frontend_fields(message, analysis_result)
+            # Add frontend-compatible results
+            **build_frontend_fields(message, analysis_result)
 
-}
+        }
 
         return jsonify(response), 200
 
@@ -268,8 +290,209 @@ def analyze():
 
         }), 500
 
+
 # ==========================================
-# 4. RUN FLASK SERVER
+# 4. GAME API: START QUIZ
+# ==========================================
+
+@app.route("/api/game/quiz/start", methods=["POST"])
+def start_game_quiz():
+
+    data = request.get_json(silent=True)
+
+    # Validate JSON
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    language = data.get("language", "en")
+
+    question_count = data.get("question_count", 7)
+
+    tactic = data.get("tactic")
+
+    try:
+
+        quiz = start_quiz(
+
+            language=language,
+
+            question_count=question_count,
+
+            tactic=tactic
+
+        )
+
+        return jsonify({
+
+            "status": "success",
+
+            "message": "Quiz started successfully.",
+
+            **quiz
+
+        }), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Failed to start quiz.")
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "An internal error occurred while starting the quiz."
+
+        }), 500
+
+
+# ==========================================
+# 5. GAME API: SUBMIT QUIZ ANSWER
+# ==========================================
+
+@app.route("/api/game/quiz/answer", methods=["POST"])
+def answer_game_quiz():
+
+    data = request.get_json(silent=True)
+
+    # Validate JSON
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    try:
+
+        result = submit_answer(
+
+            session_id=data.get("session_id"),
+
+            question_id=data.get("question_id"),
+
+            selected_answer=data.get("selected_answer")
+
+        )
+
+        return jsonify({
+
+            "status": "success",
+
+            **result
+
+        }), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Failed to submit quiz answer.")
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "An internal error occurred while submitting the answer."
+
+        }), 500
+
+
+# ==========================================
+# 6. GAME API: FINISH QUIZ
+# ==========================================
+
+@app.route("/api/game/quiz/finish", methods=["POST"])
+def finish_game_quiz():
+
+    data = request.get_json(silent=True)
+
+    # Validate JSON
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    try:
+
+        result = finish_quiz(
+
+            session_id=data.get("session_id")
+
+        )
+
+        return jsonify({
+
+            "status": "success",
+
+            "quiz_status": result["status"],
+
+            "session_id": result["session_id"],
+
+            "results": result["results"]
+
+        }), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Failed to finish quiz.")
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "An internal error occurred while finishing the quiz."
+
+        }), 500
+
+
+# ==========================================
+# 7. RUN FLASK SERVER
 # ==========================================
 
 if __name__ == "__main__":
