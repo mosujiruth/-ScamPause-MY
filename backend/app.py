@@ -17,6 +17,12 @@ from game.quiz_engine import (
     submit_answer,
     finish_quiz
 )
+# Bot Arena Game Engine
+from game.arena_engine import (
+    start_arena,
+    submit_arena_answer,
+    finish_arena
+)
 
 
 # ==========================================
@@ -490,6 +496,174 @@ def finish_game_quiz():
 
         }), 500
 
+
+# ==========================================
+# 5. BOT ARENA API - START GAME
+# ==========================================
+
+@app.route("/api/game/arena/start", methods=["POST"])
+def start_bot_arena():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+            "status": "error",
+            "message": "Invalid JSON request."
+        }), 400
+
+    try:
+
+        result = start_arena(
+
+            language=data.get("language", "en"),
+
+            difficulty=data.get("difficulty"),
+
+            scenario_count=data.get("scenario_count")
+
+        )
+
+        return jsonify({
+
+            "status": "success",
+
+            "message": "Bot Arena started successfully.",
+
+            **result
+
+        }), 201
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Bot Arena start failed.")
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Unable to start Bot Arena."
+
+        }), 500
+
+
+# ==========================================
+# 6. BOT ARENA API - SUBMIT ANSWER
+# ==========================================
+
+@app.route("/api/game/arena/answer", methods=["POST"])
+def submit_bot_arena_answer():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    try:
+
+        result = submit_arena_answer(
+
+            session_id=data.get("session_id"),
+
+            scenario_id=data.get("scenario_id"),
+
+            selected_tactics=data.get("selected_tactics")
+
+        )
+
+        return jsonify(result), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Bot Arena answer submission failed.")
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Unable to submit Bot Arena answer."
+
+        }), 500
+
+
+# ==========================================
+# 7. BOT ARENA API - FINISH GAME
+# ==========================================
+
+@app.route("/api/game/arena/finish", methods=["POST"])
+def finish_bot_arena():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    try:
+
+        result = finish_arena(
+
+            session_id=data.get("session_id")
+
+        )
+
+        return jsonify(result), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception("Bot Arena completion failed.")
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Unable to finish Bot Arena."
+
+        }), 500
 
 # ==========================================
 # 7. RUN FLASK SERVER
