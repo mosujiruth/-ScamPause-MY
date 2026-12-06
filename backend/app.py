@@ -14,6 +14,145 @@ app = Flask(__name__)
 # Development CORS configuration
 CORS(app)
 
+
+# ==========================================
+# FRONTEND RESPONSE ADAPTER
+# ==========================================
+
+def build_frontend_fields(message, analysis_result):
+
+    # Convert backend risk score (0-100)
+    # into frontend score (0-10)
+
+    risk_score = float(analysis_result.get("risk_score", 0))
+
+    frontend_score = round(risk_score / 10, 1)
+
+    # Map backend risk levels to frontend levels
+
+    if risk_score >= 55:
+        concern_level = "HIGH_CONCERN"
+
+    elif risk_score >= 25:
+        concern_level = "NEEDS_VERIFICATION"
+
+    else:
+        concern_level = "LOW_CONCERN"
+
+    # Use the final hybrid risk assessment
+    # rather than relying only on Model 1.
+
+    message_prediction = (
+        "spam_or_suspicious_like"
+        if risk_score >= 25
+        else "legitimate_like"
+    )
+
+    # Map backend tactic names to frontend names
+
+    def map_tactic(tactic):
+
+        aliases = {
+            "authority": "authority_impersonation"
+        }
+
+        return aliases.get(tactic, tactic)
+
+    # Organise evidence by tactic
+
+    evidence_by_tactic = {}
+
+    pressure_map = []
+
+    for item in analysis_result.get("evidence", []):
+
+        tactic = item.get("tactic")
+
+        matched_text = item.get("matched_text")
+
+        if not isinstance(tactic, str):
+            continue
+
+        if not isinstance(matched_text, str) or not matched_text.strip():
+            continue
+
+        # Only return evidence actually found in the message.
+
+        if matched_text.casefold() not in message.casefold():
+            continue
+
+        frontend_tactic = map_tactic(tactic)
+
+        evidence_by_tactic.setdefault(tactic, [])
+
+        if matched_text not in evidence_by_tactic[tactic]:
+
+            evidence_by_tactic[tactic].append(matched_text)
+
+            pressure_map.append({
+
+                "tactic": frontend_tactic,
+
+                "evidence": matched_text
+
+            })
+
+    # Generate frontend indicators
+
+    indicators = []
+
+    for item in analysis_result.get("tactic_breakdown", []):
+
+        tactic = item.get("tactic")
+
+        if not tactic:
+            continue
+
+        tactic_evidence = evidence_by_tactic.get(tactic, [])
+
+        indicators.append({
+
+            "type": map_tactic(tactic),
+
+            # Empty when ML detects a tactic without
+            # an exact phrase matched by the rule engine.
+
+            "evidence": (
+                tactic_evidence[0]
+                if tactic_evidence
+                else ""
+            ),
+
+            "explanation": item.get(
+                "explanation",
+                "Potential social engineering tactic detected."
+            )
+
+        })
+
+    # Map safety recommendations
+
+    recommended_actions = analysis_result.get(
+        "recommendations", []
+    )
+
+    return {
+
+        "concern_level": concern_level,
+
+        "score": frontend_score,
+
+        "message_prediction": message_prediction,
+
+        "indicators": indicators,
+
+        "pressure_map": pressure_map,
+
+        "recommended_actions": recommended_actions
+
+    }
+
+
 # ==========================================
 # 2. API: HEALTH CHECK
 # ==========================================
@@ -87,17 +226,21 @@ def analyze():
 
         response = {
 
-            "status": "success",
+    "status": "success",
 
-            "message": "Analysis completed successfully.",
+    "message": "Analysis completed successfully.",
 
-            "analyzed_message": message,
+    "analyzed_message": message,
 
-            "language": language,
+    "language": language,
 
-            **analysis_result
+    # Preserve original backend results
+    **analysis_result,
 
-        }
+    # Add frontend-compatible results
+    **build_frontend_fields(message, analysis_result)
+
+}
 
         return jsonify(response), 200
 
