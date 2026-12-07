@@ -1,0 +1,581 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="assets/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/bot-arena.css">
+  <link rel="stylesheet" href="css/ai-challenge.css">
+
+  <title>AI Scam Challenge – ScamPause MY</title>
+
+</head>
+
+<body>
+
+<header class="site">
+
+  <div class="wrap bar">
+
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="">
+      ScamPause MY
+    </a>
+
+    <button class="menu-btn"
+            aria-expanded="false"
+            aria-controls="nav">
+      Menu
+    </button>
+
+    <nav class="main" id="nav" aria-label="Main">
+
+      <a href="index.html">Home</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="pause-before-pay.html">Pause Before Pay</a>
+      <a href="trusted-circle.html">Trusted Circle</a>
+      <a href="challenge.html" aria-current="page">Challenge</a>
+      <a href="index.html#guide">Safety Guide</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main class="arena-main ai-challenge-main">
+
+  <!-- HERO SECTION -->
+
+  <section class="arena-intro">
+
+    <div class="wrap arena-intro-inner">
+
+      <a class="back-link" href="challenge.html">
+        ← Back to ScamPause Challenge
+      </a>
+
+      <p class="eyebrow">
+        SCAMPAUSE CHALLENGE · MODE 03
+      </p>
+
+      <h1>AI Scam Challenge</h1>
+
+      <p class="lede">
+        Put your scam-awareness skills into practice.
+        Experience fictional suspicious messages,
+        make decisions and learn how to respond safely.
+      </p>
+
+      <div class="arena-safety-banner" role="note">
+
+        <strong>Safe simulation:</strong>
+
+        All messages and responses are fictional
+        and scripted for educational purposes.
+        No real transactions or personal information
+        are required.
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="arena-section">
+
+    <div class="wrap">
+
+
+      <!-- SETUP SCREEN -->
+
+      <section class="arena-panel setup-panel"
+               id="ai-setup">
+
+        <p class="eyebrow">
+          PREPARE YOURSELF
+        </p>
+
+        <h2>Choose your challenge</h2>
+
+        <p>
+          Test your decision-making skills against
+          simulated social engineering situations.
+        </p>
+
+
+        <div class="arena-field">
+
+          <label for="ai-language">
+            Language / Bahasa
+          </label>
+
+          <select id="ai-language">
+
+            <option value="en">English</option>
+            <option value="ms">Bahasa Melayu</option>
+
+          </select>
+
+        </div>
+
+
+        <!-- DIFFICULTY -->
+
+        <fieldset class="difficulty-picker">
+
+          <legend>Select your difficulty</legend>
+
+          <div class="difficulty-grid">
+
+            <label class="difficulty-option">
+
+              <input type="radio"
+                     name="ai-difficulty"
+                     value="easy">
+
+              <span class="difficulty-icon">🛡️</span>
+
+              <strong>Beginner</strong>
+
+              <small>
+                Practise responding to straightforward
+                suspicious requests.
+              </small>
+
+            </label>
+
+
+            <label class="difficulty-option selected">
+
+              <input type="radio"
+                     name="ai-difficulty"
+                     value="medium"
+                     checked>
+
+              <span class="difficulty-icon">⚡</span>
+
+              <strong>Intermediate</strong>
+
+              <small>
+                Recognise and respond to multiple
+                manipulation tactics.
+              </small>
+
+            </label>
+
+
+            <label class="difficulty-option">
+
+              <input type="radio"
+                     name="ai-difficulty"
+                     value="hard">
+
+              <span class="difficulty-icon">🔥</span>
+
+              <strong>Advanced</strong>
+
+              <small>
+                Make safe decisions in more complex
+                social engineering scenarios.
+              </small>
+
+            </label>
+
+          </div>
+
+        </fieldset>
+
+
+        <div class="arena-instructions">
+
+          <h3>How to play</h3>
+
+          <ol>
+
+            <li>Read the simulated suspicious message.</li>
+
+            <li>Choose how you would respond.</li>
+
+            <li>Receive feedback from the game engine.</li>
+
+            <li>Review the manipulation tactics and evidence.</li>
+
+            <li>Learn safer responses and earn XP.</li>
+
+          </ol>
+
+        </div>
+
+
+        <div class="setup-footer">
+
+          <p class="prototype-note">
+
+            <strong>Educational simulation:</strong>
+
+            The backend uses predefined scenarios,
+            scripted responses and decision-based scoring.
+
+          </p>
+
+          <button class="btn"
+                  id="ai-start"
+                  type="button">
+
+            Start challenge
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- GAMEPLAY SCREEN -->
+
+      <section class="arena-panel"
+               id="ai-play"
+               hidden>
+
+        <div class="arena-game-top">
+
+          <div>
+
+            <p class="eyebrow">
+              MAKE YOUR DECISION
+            </p>
+
+            <h2>Suspicious conversation</h2>
+
+          </div>
+
+          <span class="round-chip"
+                id="ai-active-difficulty">
+
+            Intermediate
+
+          </span>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="arena-progress-meta">
+
+          <span id="ai-round-label">
+            Scenario 1
+          </span>
+
+          <span id="ai-live-score">
+            Score: 0
+          </span>
+
+        </div>
+
+        <div class="game-progress">
+          <span id="ai-progress-fill"></span>
+        </div>
+
+
+        <!-- CONVERSATION -->
+
+        <div class="ai-conversation"
+             id="ai-conversation"
+             role="log"
+             aria-live="polite">
+
+          <div class="ai-chat-message">
+
+            <span class="bot-avatar">SP</span>
+
+            <div class="ai-chat-content">
+
+              <span class="ai-sender">
+                Simulated suspicious sender
+              </span>
+
+              <div class="ai-chat-bubble"
+                   id="ai-message">
+
+                Suspicious message appears here.
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- RESPONSE OPTIONS -->
+
+        <section class="ai-action-section">
+
+          <h3>What would you do?</h3>
+
+          <p>
+            Choose the response you believe is safest.
+          </p>
+
+          <div id="ai-options"
+               class="ai-action-grid">
+
+            <!-- Actions generated by JavaScript -->
+
+          </div>
+
+        </section>
+
+
+        <!-- DECISION FEEDBACK -->
+
+        <section class="arena-feedback"
+                 id="ai-feedback"
+                 aria-live="polite"
+                 hidden>
+
+          <h3 id="ai-feedback-title">
+            Decision evaluated
+          </h3>
+
+          <p id="ai-feedback-text"></p>
+
+
+          <div class="arena-feedback-group">
+
+            <h4>Detected manipulation tactics</h4>
+
+            <div id="ai-detected-tactics"></div>
+
+          </div>
+
+
+          <div class="arena-feedback-group">
+
+            <h4>Evidence from the message</h4>
+
+            <div id="ai-evidence"></div>
+
+          </div>
+
+
+          <div class="arena-feedback-group">
+
+            <h4>Learning explanation</h4>
+
+            <p id="ai-explanation"></p>
+
+          </div>
+
+
+          <!-- ROUND REWARDS -->
+
+          <div class="arena-round-rewards">
+
+            <div>
+
+              <small>Points awarded</small>
+
+              <strong id="ai-round-points">0</strong>
+
+            </div>
+
+            <div>
+
+              <small>XP earned</small>
+
+              <strong id="ai-round-xp">0</strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <div class="arena-next-row">
+
+          <button class="btn"
+                  id="ai-next"
+                  type="button"
+                  hidden>
+
+            View results
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- FINAL RESULTS -->
+
+      <section class="arena-panel results-panel"
+               id="ai-results"
+               hidden>
+
+        <p class="eyebrow">
+          AI SCAM CHALLENGE COMPLETED
+        </p>
+
+        <h2>Your decision-making performance</h2>
+
+        <p id="ai-final-message">
+
+          Review your decisions and continue
+          improving your scam-awareness skills.
+
+        </p>
+
+
+        <div class="arena-result-grid">
+
+          <div class="arena-stat-card">
+
+            <span>Final score</span>
+
+            <strong id="ai-final-score">0/0</strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Accuracy</span>
+
+            <strong id="ai-final-accuracy">0%</strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>XP earned</span>
+
+            <strong id="ai-final-xp">0</strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Safe decisions</span>
+
+            <strong id="ai-safe-decisions">0</strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Unsafe decisions</span>
+
+            <strong id="ai-unsafe-decisions">0</strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Scenarios completed</span>
+
+            <strong id="ai-total-scenarios">0</strong>
+
+          </div>
+
+        </div>
+
+
+        <h3>Review your decisions</h3>
+
+        <div id="ai-review"
+             class="arena-review">
+
+          <!-- Review generated by JavaScript -->
+
+        </div>
+
+
+        <div class="arena-safety-banner">
+
+          <strong>Remember:</strong>
+
+          Pause before taking action.
+          Verify suspicious requests independently,
+          seek a trusted second opinion and
+          protect your personal information.
+
+        </div>
+
+
+        <div class="arena-result-actions">
+
+          <button class="btn"
+                  id="ai-retry"
+                  type="button">
+
+            Play again
+
+          </button>
+
+          <a class="btn ghost"
+             href="challenge.html">
+
+            Back to Challenge
+
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="wrap">
+
+    ScamPause MY AI Scam Challenge is an educational
+    simulation using predefined scenarios and scripted
+    feedback to teach safer online decisions.
+
+  </div>
+
+</footer>
+
+
+<script src="js/main.js"></script>
+<script src="js/game-api.js"></script>
+<script src="js/ai-challenge.js"></script>
+
+</body>
+
+</html>

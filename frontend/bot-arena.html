@@ -1,197 +1,734 @@
+
 <!doctype html>
 <html lang="en">
+
 <head>
+
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
   <link rel="icon" href="assets/logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/bot-arena.css">
+
   <title>Bot Arena – ScamPause MY</title>
+
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
+
 <header class="site">
+
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="">
+      ScamPause MY
+    </a>
+
+    <button class="menu-btn"
+            aria-expanded="false"
+            aria-controls="nav">
+      Menu
+    </button>
+
     <nav class="main" id="nav" aria-label="Main">
+
       <a href="index.html">Home</a>
-      <a href="scanner.html">Scanner</a><a href="pause-before-pay.html">Pause Before Pay</a><a href="trusted-circle.html">Trusted Circle</a>
-      <a href="challenge.html" aria-current="page">Challenge</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="pause-before-pay.html">Pause Before Pay</a>
+      <a href="trusted-circle.html">Trusted Circle</a>
+
+      <a href="challenge.html" aria-current="page">
+        Challenge
+      </a>
+
       <a href="index.html#guide">Safety Guide</a>
+
     </nav>
+
   </div>
+
 </header>
 
+
 <main class="arena-main">
+
+  <!-- HERO SECTION -->
+
   <section class="arena-intro">
+
     <div class="wrap arena-intro-inner">
-      <a class="back-link" href="challenge.html">← Back to Challenge</a>
-      <p class="eyebrow">SCAMPAUSE CHALLENGE · MODE 02</p>
+
+      <a class="back-link" href="challenge.html">
+        ← Back to ScamPause Challenge
+      </a>
+
+      <p class="eyebrow">
+        SCAMPAUSE CHALLENGE · MODE 02
+      </p>
+
       <h1>ScamPause Bot Arena</h1>
-      <p class="lede">Test a fictional character's scam-awareness skills in a controlled conversation. Review the warning signs after the simulation.</p>
+
+      <p class="lede">
+        Challenge your scam-detection skills.
+        Analyse fictional suspicious messages,
+        identify manipulation tactics and discover
+        how social engineering works.
+      </p>
+
       <div class="arena-safety-banner" role="note">
-        <strong>Fictional simulation only.</strong> Do not enter real names, phone numbers, passwords, OTPs, identity numbers, bank details or real links. The prototype does not send or save your messages.
+
+        <strong>Safe learning environment:</strong>
+
+        All scenarios are fictional and designed
+        for cybersecurity awareness. No real payments,
+        credentials or personal information are required.
+
       </div>
+
     </div>
+
   </section>
+
 
   <section class="arena-section">
+
     <div class="wrap">
-      <section class="arena-panel setup-panel" id="setup-screen" aria-labelledby="setup-title">
+
+      <!-- =====================================
+           SETUP SCREEN
+      ====================================== -->
+
+      <section class="arena-panel setup-panel"
+               id="arena-setup"
+               aria-labelledby="setup-title">
+
         <div class="panel-heading">
+
           <div>
-            <p class="eyebrow">BEFORE YOU START</p>
-            <h2 id="setup-title">Choose your simulation</h2>
-            <p>Select a fictional character and a scenario. Send up to three fictional messages, then review the safety signals detected in the demo.</p>
+
+            <p class="eyebrow">
+              PREPARE FOR THE CHALLENGE
+            </p>
+
+            <h2 id="setup-title">
+              Configure your Bot Arena
+            </h2>
+
+            <p>
+              Choose your preferred language
+              and difficulty level.
+            </p>
+
           </div>
-          <span class="round-chip">3-turn simulation</span>
+
         </div>
 
-        <fieldset class="bot-picker">
-          <legend>1. Choose an AI character</legend>
-          <div class="bot-grid" id="bot-options">
-            <label class="bot-option selected">
-              <input type="radio" name="bot" value="aina" checked>
-              <span class="bot-avatar avatar-aina" aria-hidden="true">A</span>
-              <span class="bot-option-copy"><strong>Aina</strong><small>University student · Intermediate awareness</small><small>Friendly and asks questions before acting.</small></span>
-              <span class="bot-selected-mark" aria-hidden="true">✓</span>
+
+        <!-- LANGUAGE -->
+
+        <div class="arena-field">
+
+          <label for="arena-language">
+            Language / Bahasa
+          </label>
+
+          <select id="arena-language">
+
+            <option value="en">
+              English
+            </option>
+
+            <option value="ms">
+              Bahasa Melayu
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- DIFFICULTY -->
+
+        <fieldset class="difficulty-picker">
+
+          <legend>
+            Choose your difficulty
+          </legend>
+
+          <div class="difficulty-grid">
+
+            <label class="difficulty-option">
+
+              <input type="radio"
+                     name="arena-difficulty"
+                     value="easy">
+
+              <span class="difficulty-icon">
+                🛡️
+              </span>
+
+              <strong>Beginner</strong>
+
+              <small>
+                Identify straightforward
+                scam warning signs.
+              </small>
+
             </label>
-            <label class="bot-option">
-              <input type="radio" name="bot" value="amir">
-              <span class="bot-avatar avatar-amir" aria-hidden="true">A</span>
-              <span class="bot-option-copy"><strong>Amir</strong><small>Online shopper · Beginner awareness</small><small>Curious, but pauses when something feels unusual.</small></span>
-              <span class="bot-selected-mark" aria-hidden="true">✓</span>
+
+
+            <label class="difficulty-option selected">
+
+              <input type="radio"
+                     name="arena-difficulty"
+                     value="medium"
+                     checked>
+
+              <span class="difficulty-icon">
+                ⚡
+              </span>
+
+              <strong>Intermediate</strong>
+
+              <small>
+                Recognise multiple
+                manipulation tactics.
+              </small>
+
             </label>
-            <label class="bot-option">
-              <input type="radio" name="bot" value="mei">
-              <span class="bot-avatar avatar-mei" aria-hidden="true">M</span>
-              <span class="bot-option-copy"><strong>Mei</strong><small>Part-time job seeker · Advanced awareness</small><small>Carefully checks claims and requests verification.</small></span>
-              <span class="bot-selected-mark" aria-hidden="true">✓</span>
+
+
+            <label class="difficulty-option">
+
+              <input type="radio"
+                     name="arena-difficulty"
+                     value="hard">
+
+              <span class="difficulty-icon">
+                🔥
+              </span>
+
+              <strong>Advanced</strong>
+
+              <small>
+                Analyse more complex
+                social engineering scenarios.
+              </small>
+
             </label>
+
           </div>
+
         </fieldset>
 
-        <fieldset class="scenario-picker">
-          <legend>2. Choose a fictional scenario</legend>
-          <div class="scenario-grid">
-            <label class="scenario-option selected">
-              <input type="radio" name="scenario" value="job" checked>
-              <span class="scenario-icon" aria-hidden="true">💼</span>
-              <span><strong>Part-time job offer</strong><small>A fictional recruiter contacts the character about a job.</small></span>
-            </label>
-            <label class="scenario-option">
-              <input type="radio" name="scenario" value="parcel">
-              <span class="scenario-icon" aria-hidden="true">📦</span>
-              <span><strong>Parcel notification</strong><small>A fictional delivery notice asks the character to take action.</small></span>
-            </label>
-            <label class="scenario-option">
-              <input type="radio" name="scenario" value="prize">
-              <span class="scenario-icon" aria-hidden="true">🎁</span>
-              <span><strong>Prize notification</strong><small>A fictional message claims the character has been selected.</small></span>
-            </label>
-          </div>
-        </fieldset>
+
+        <!-- HOW TO PLAY -->
+
+        <div class="arena-instructions">
+
+          <h3>How to play</h3>
+
+          <ol>
+
+            <li>
+              Read the fictional suspicious message.
+            </li>
+
+            <li>
+              Select all manipulation tactics
+              that you believe are present.
+            </li>
+
+            <li>
+              Submit your analysis.
+            </li>
+
+            <li>
+              Review the correct tactics,
+              evidence and explanations.
+            </li>
+
+            <li>
+              Earn points and learning XP.
+            </li>
+
+          </ol>
+
+        </div>
+
 
         <div class="setup-footer">
-          <p class="prototype-note"><strong>Local demo mode:</strong> fixed fictional bot replies and simple keyword signals run in this browser. This is not a live AI model and does not assess whether a scam attempt would succeed.</p>
-          <button class="btn" id="start-game" type="button">Start simulation</button>
+
+          <p class="prototype-note">
+
+            <strong>Backend-powered learning:</strong>
+
+            Your answers are evaluated by the
+            ScamPause MY game engine.
+
+          </p>
+
+          <button class="btn"
+                  id="arena-start"
+                  type="button">
+
+            Enter Bot Arena
+
+          </button>
+
         </div>
+
       </section>
 
-      <section class="arena-panel game-panel" id="game-screen" hidden aria-labelledby="game-title">
-        <div class="game-topbar">
-          <div class="game-character">
-            <span class="bot-avatar avatar-aina" id="active-bot-avatar" aria-hidden="true">A</span>
-            <div><h2 id="game-title">Aina</h2><p id="active-bot-meta">University student · Intermediate awareness</p></div>
+
+      <!-- =====================================
+           GAMEPLAY SCREEN
+      ====================================== -->
+
+      <section class="arena-panel game-panel"
+               id="arena-play"
+               hidden>
+
+        <div class="arena-game-top">
+
+          <div>
+
+            <p class="eyebrow">
+              ANALYSE THE MESSAGE
+            </p>
+
+            <h2>Identify the manipulation</h2>
+
           </div>
-          <div class="game-progress-wrap">
-            <span id="round-label">Turn 1 of 3</span>
-            <div class="game-progress" aria-label="Conversation progress"><span id="progress-fill"></span></div>
-          </div>
+
+          <span class="round-chip"
+                id="arena-active-difficulty">
+
+            Intermediate
+
+          </span>
+
         </div>
 
-        <div class="scenario-strip">
-          <span class="scenario-strip-icon" id="active-scenario-icon" aria-hidden="true">💼</span>
-          <div><strong id="active-scenario-title">Part-time job offer</strong><small id="active-scenario-description">Fictional conversation simulation</small></div>
-          <button type="button" class="text-button" id="end-game">End simulation</button>
+
+        <!-- PROGRESS -->
+
+        <div class="arena-progress-meta">
+
+          <span id="arena-round-label">
+            Scenario 1
+          </span>
+
+          <span id="arena-live-score">
+            Score: 0
+          </span>
+
         </div>
 
-        <div class="chat-instructions">Send a fictional message to test the character’s scam-awareness response. The bot will not make payments, open links or reveal private information. Do not enter real URLs, email addresses or personal details.</div>
-        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
-          <div class="chat-message bot-message">
-            <span class="chat-avatar" aria-hidden="true">AI</span>
-            <div class="chat-bubble-wrap"><span class="chat-sender">Aina</span><div class="chat-bubble">Hi! I received a message about an opportunity. What can you tell me about it?</div></div>
-          </div>
+        <div class="game-progress">
+
+          <span id="arena-progress-fill"></span>
+
         </div>
 
-        <form class="composer" id="message-form">
-          <label for="player-message">Your fictional message</label>
-          <textarea id="player-message" maxlength="400" rows="3" placeholder="Write a fictional message for this simulation…" required></textarea>
-          <div class="composer-meta"><span id="char-count">0 / 400</span><span>Never include real personal or financial information.</span></div>
-          <div class="composer-actions">
-            <p class="input-error" id="input-error" role="alert" hidden></p>
-            <button class="btn" id="send-message" type="submit">Send message</button>
-          </div>
-        </form>
-      </section>
 
-      <section class="arena-panel results-panel" id="results-screen" hidden aria-labelledby="results-title">
-        <div class="results-heading">
-          <span class="results-icon" aria-hidden="true">✓</span>
-          <p class="eyebrow">SIMULATION COMPLETE</p>
-          <h2 id="results-title">Review what happened</h2>
-          <p id="results-summary">You completed the fictional conversation.</p>
-        </div>
-        <div class="results-stats">
-          <div><strong id="messages-count">0</strong><span>Messages sent</span></div>
-          <div><strong id="tactics-count">0</strong><span>Possible signals</span></div>
-          <div><strong id="xp-earned">0</strong><span>Learning XP</span></div>
-        </div>
-        <div class="debrief-grid">
-          <div class="debrief-card">
-            <h3>Possible warning signs in this demo</h3>
-            <div id="detected-tactics" class="detected-tactics"><p>No obvious signals were flagged by the demo detector.</p></div>
-            <p class="small-disclaimer">These are simple prototype keyword signals, not verified ML predictions. A missing signal does not mean a message is safe.</p>
-          </div>
-          <div class="debrief-card">
-            <h3>What to remember</h3>
-            <ul>
-              <li>Pause when a message creates pressure or fear.</li>
-              <li>Verify identities through a separate official channel.</li>
-              <li>Never share OTPs, passwords or banking details.</li>
-              <li>Do not pay unexpected fees to claim jobs, parcels or prizes.</li>
-            </ul>
-          </div>
-          <div class="debrief-card debrief-full">
-            <h3>Why these signals matter</h3>
-            <div id="tactic-explanations" class="tactic-explanations">
-              <p class="no-signals">Complete a round to see the learning breakdown.</p>
+        <!-- SUSPICIOUS MESSAGE -->
+
+        <div class="arena-message-card">
+
+          <div class="arena-message-header">
+
+            <span class="bot-avatar">
+              SP
+            </span>
+
+            <div>
+
+              <strong>
+                Fictional suspicious sender
+              </strong>
+
+              <small>
+                Educational simulation
+              </small>
+
             </div>
+
           </div>
+
+          <p id="arena-message"
+             class="arena-message">
+
+            Suspicious message appears here.
+
+          </p>
+
         </div>
-        <div class="bot-decision" id="bot-decision" role="status">
-          The fictional bot pauses and chooses to verify independently. This is a safe simulation outcome, not a real-world prediction.
+
+
+        <!-- TACTIC SELECTION -->
+
+        <div class="arena-tactics-section">
+
+          <h3>
+            Which tactics are present?
+          </h3>
+
+          <p>
+
+            Select all applicable tactics.
+            More than one answer may be correct.
+
+          </p>
+
+          <div class="arena-tactic-grid"
+               id="arena-options">
+
+            <!-- Options generated by JavaScript -->
+
+          </div>
+
         </div>
-        <div class="data-notice">
-          <strong>About research data</strong>
-          <p>This frontend prototype does not upload, save or use your conversation for model training. Any future data contribution must be optional, explicitly consented to, sanitised and reviewed before use.</p>
+
+
+        <!-- SUBMIT BUTTON -->
+
+        <div class="arena-submit-row">
+
+          <button class="btn"
+                  id="arena-submit"
+                  type="button"
+                  disabled>
+
+            Submit analysis
+
+          </button>
+
         </div>
-        <div class="results-actions">
-          <button class="btn" id="play-again" type="button">Play again</button>
-          <a class="btn ghost" href="challenge.html">Back to Challenge</a>
+
+
+        <!-- ANSWER FEEDBACK -->
+
+        <section class="arena-feedback"
+                 id="arena-feedback"
+                 aria-live="polite"
+                 hidden>
+
+          <h3 id="arena-feedback-title">
+            Analysis complete
+          </h3>
+
+          <p id="arena-feedback-text"></p>
+
+
+          <!-- CORRECT TACTICS -->
+
+          <div class="arena-feedback-group">
+
+            <h4>Correctly identified tactics</h4>
+
+            <div id="arena-correct-tactics"></div>
+
+          </div>
+
+
+          <!-- INCORRECT SELECTIONS -->
+
+          <div class="arena-feedback-group">
+
+            <h4>Incorrect selections</h4>
+
+            <div id="arena-incorrect-tactics"></div>
+
+          </div>
+
+
+          <!-- MISSED TACTICS -->
+
+          <div class="arena-feedback-group">
+
+            <h4>Missed tactics</h4>
+
+            <div id="arena-missed-tactics"></div>
+
+          </div>
+
+
+          <!-- EVIDENCE -->
+
+          <div class="arena-feedback-group">
+
+            <h4>Evidence from the message</h4>
+
+            <div id="arena-evidence"></div>
+
+          </div>
+
+
+          <!-- EXPLANATION -->
+
+          <div class="arena-feedback-group">
+
+            <h4>Learning explanation</h4>
+
+            <p id="arena-explanation"></p>
+
+          </div>
+
+
+          <!-- REWARDS -->
+
+          <div class="arena-round-rewards">
+
+            <div>
+
+              <small>Points earned</small>
+
+              <strong id="arena-round-points">
+                0
+              </strong>
+
+            </div>
+
+            <div>
+
+              <small>XP earned</small>
+
+              <strong id="arena-round-xp">
+                0
+              </strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- NEXT SCENARIO -->
+
+        <div class="arena-next-row">
+
+          <button class="btn"
+                  id="arena-next"
+                  type="button"
+                  hidden>
+
+            Next scenario
+
+          </button>
+
         </div>
+
       </section>
+
+
+      <!-- =====================================
+           RESULTS SCREEN
+      ====================================== -->
+
+      <section class="arena-panel results-panel"
+               id="arena-results"
+               hidden>
+
+        <p class="eyebrow">
+          BOT ARENA COMPLETED
+        </p>
+
+        <h2>
+          Your scam-detection performance
+        </h2>
+
+        <p id="arena-final-message">
+
+          Review your performance and
+          continue strengthening your skills.
+
+        </p>
+
+
+        <!-- RESULT STATISTICS -->
+
+        <div class="arena-result-grid">
+
+          <div class="arena-stat-card">
+
+            <span>Final score</span>
+
+            <strong id="arena-final-score">
+              0/0
+            </strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Accuracy</span>
+
+            <strong id="arena-final-accuracy">
+              0%
+            </strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>XP earned</span>
+
+            <strong id="arena-final-xp">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Perfect scenarios</span>
+
+            <strong id="arena-perfect-scenarios">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Correctly identified tactics</span>
+
+            <strong id="arena-total-correct">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Missed tactics</span>
+
+            <strong id="arena-total-missed">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="arena-stat-card">
+
+            <span>Incorrect selections</span>
+
+            <strong id="arena-total-incorrect">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- PERFORMANCE REVIEW -->
+
+        <h3>
+          Review your analyses
+        </h3>
+
+        <div id="arena-review"
+             class="arena-review">
+
+          <!-- Review cards generated by JavaScript -->
+
+        </div>
+
+
+        <!-- SAFETY REMINDER -->
+
+        <div class="arena-safety-banner">
+
+          <strong>Remember:</strong>
+
+          Pause before responding to suspicious messages.
+          Verify requests through official channels,
+          consult someone you trust and never share
+          passwords or OTP codes.
+
+        </div>
+
+
+        <!-- RESULT ACTIONS -->
+
+        <div class="arena-result-actions">
+
+          <button class="btn"
+                  id="arena-retry"
+                  type="button">
+
+            Play again
+
+          </button>
+
+          <a class="btn ghost"
+             href="challenge.html">
+
+            Back to Challenge
+
+          </a>
+
+        </div>
+
+      </section>
+
     </div>
+
   </section>
+
 </main>
 
-<footer><div class="wrap">ScamPause MY is a student prototype. Bot Arena is a fictional defensive-learning simulation.</div></footer>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="wrap">
+
+    ScamPause MY Bot Arena is an educational
+    cybersecurity simulation designed to help
+    users recognise social engineering tactics.
+
+  </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
 <script src="js/main.js"></script>
+
+<script src="js/game-api.js"></script>
+
 <script src="js/bot-arena.js"></script>
+
 </body>
+
 </html>

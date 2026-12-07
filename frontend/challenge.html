@@ -1,157 +1,638 @@
+
 <!doctype html>
 <html lang="en">
 <head>
+
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+
   <link rel="icon" href="assets/logo.svg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/challenge.css">
+
   <title>ScamPause Challenge – ScamPause MY</title>
+
+  <style>
+
+    .ai-card {
+      border-top: 6px solid #e9ac25;
+    }
+
+    .ai-card .mode-icon {
+      background: #fff5d9;
+      color: #8a5a00;
+      font-size: 1rem;
+    }
+
+    .mode-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 18px;
+    }
+
+    .mode-meta span {
+      padding: 5px 10px;
+      background: #eef2f8;
+      color: #344a72;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .game-mode-card .mode-link {
+      margin-top: auto;
+    }
+
+    .detail-panel .btn {
+      margin-top: 18px;
+    }
+
+    @media (min-width: 1100px) {
+
+      .game-mode-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+    }
+
+    @media (min-width: 821px) and (max-width: 1099px) {
+
+      .ai-card {
+        grid-column: 1 / -1;
+      }
+
+    }
+
+  </style>
+
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
+
 <header class="site">
+
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">ScamPause MY</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="">
+      ScamPause MY
+    </a>
+
+    <button class="menu-btn"
+            aria-expanded="false"
+            aria-controls="nav">
+      Menu
+    </button>
+
     <nav class="main" id="nav" aria-label="Main">
+
       <a href="index.html">Home</a>
-      <a href="scanner.html">Scanner</a><a href="pause-before-pay.html">Pause Before Pay</a><a href="trusted-circle.html">Trusted Circle</a>
-      <a href="challenge.html">Challenge</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="pause-before-pay.html">Pause Before Pay</a>
+      <a href="trusted-circle.html">Trusted Circle</a>
+
+      <a href="challenge.html" aria-current="page">
+        Challenge
+      </a>
+
       <a href="index.html#guide">Safety Guide</a>
+
     </nav>
+
   </div>
+
 </header>
 
+
 <main>
+
+  <!-- HERO SECTION -->
+
   <section class="challenge-hero">
+
     <div class="wrap challenge-hero-grid">
+
       <div>
+
         <p class="eyebrow">LEARN BY PLAYING</p>
+
         <h1>Think like a scam spotter. Stay one step ahead.</h1>
-        <p class="lede">Practise recognising suspicious messages, social engineering tactics and unsafe decisions through short cybersecurity challenges.</p>
+
+        <p class="lede">
+
+          Build your scam-awareness skills through three
+          interactive cybersecurity game modes.
+
+          Learn to recognise manipulation tactics,
+          analyse suspicious messages and make safer decisions.
+
+        </p>
+
         <div class="row">
-          <a class="btn" href="#game-modes">Explore game modes</a>
-          <a class="btn ghost" href="scanner.html">Use the message scanner</a>
+
+          <a class="btn" href="#game-modes">
+            Explore game modes
+          </a>
+
+          <a class="btn ghost" href="scanner.html">
+            Use the message scanner
+          </a>
+
         </div>
+
       </div>
-      <div class="challenge-hero-card" aria-label="ScamPause Challenge introduction">
+
+
+      <div class="challenge-hero-card"
+           aria-label="ScamPause Challenge introduction">
+
         <div class="challenge-orbit" aria-hidden="true">
+
           <span class="orbit-icon">?</span>
-          <span class="orbit-chip chip-one">Urgency</span>
-          <span class="orbit-chip chip-two">Fake job</span>
-          <span class="orbit-chip chip-three">OTP safety</span>
+
+          <span class="orbit-chip chip-one">
+            Spot the signs
+          </span>
+
+          <span class="orbit-chip chip-two">
+            Think critically
+          </span>
+
+          <span class="orbit-chip chip-three">
+            Stay safe
+          </span>
+
         </div>
-        <p class="hero-card-title">Pause. Think. Choose safely.</p>
-        <p class="hero-card-copy">Build your scam-awareness skills one challenge at a time.</p>
+
+        <p class="hero-card-title">
+          Pause. Think. Choose safely.
+        </p>
+
+        <p class="hero-card-copy">
+          Three game modes. One goal: better scam awareness.
+        </p>
+
       </div>
+
     </div>
+
   </section>
+
+
+  <!-- GAME MODE SELECTION -->
 
   <section id="game-modes">
+
     <div class="wrap">
+
       <div class="section-heading">
+
         <p class="eyebrow">CHOOSE YOUR MODE</p>
-        <h2>Two ways to sharpen your skills</h2>
-        <p class="lede">Start with a quick knowledge check or enter a fictional conversation simulation.</p>
+
+        <h2>Three ways to sharpen your skills</h2>
+
+        <p class="lede">
+
+          Learn the warning signs, practise identifying
+          manipulation and test your decision-making skills.
+
+          Every mode connects to the ScamPause MY backend.
+
+        </p>
+
       </div>
+
 
       <div class="game-mode-grid">
+
+        <!-- MODE 1 -->
+
         <article class="game-mode-card quiz-card">
+
           <div class="mode-icon" aria-hidden="true">✓</div>
-          <p class="mode-kicker">MODE 01 · KNOWLEDGE CHECK</p>
+
+          <p class="mode-kicker">
+            MODE 01 · KNOWLEDGE CHECK
+          </p>
+
           <h3>Quick Quiz</h3>
-          <p>Answer multiple-choice questions about phishing, suspicious links, OTP safety and social engineering.</p>
+
+          <div class="mode-meta">
+            <span>7 Questions</span>
+            <span>EN / BM</span>
+          </div>
+
+          <p>
+
+            Test your knowledge of social engineering
+            through short multiple-choice questions.
+
+            Learn from every correct and incorrect answer.
+
+          </p>
+
           <ul class="mode-points">
-            <li>Short multiple-choice questions</li>
-            <li>Instant answer explanations</li>
-            <li>Score and progress feedback</li>
+
+            <li>Seven social engineering tactics</li>
+
+            <li>Immediate answer explanations</li>
+
+            <li>Maximum score of 70 points</li>
+
+            <li>Earn up to 35 learning XP</li>
+
           </ul>
-          <a class="btn mode-link" href="quiz.html">Start Quick Quiz</a>
+
+          <a class="btn mode-link" href="quiz.html">
+            Start Quick Quiz
+          </a>
+
         </article>
+
+
+        <!-- MODE 2 -->
 
         <article class="game-mode-card arena-card">
-          <div class="mode-icon" aria-hidden="true">AI</div>
-          <p class="mode-kicker">MODE 02 · CONVERSATION SIMULATION</p>
+
+          <div class="mode-icon" aria-hidden="true">02</div>
+
+          <p class="mode-kicker">
+            MODE 02 · TACTIC DETECTION
+          </p>
+
           <h3>ScamPause Bot Arena</h3>
-          <p>Interact with fictional AI characters in safe, simulated scam-awareness scenarios and learn how manipulation tactics work.</p>
+
+          <div class="mode-meta">
+            <span>3 Difficulty Levels</span>
+            <span>EN / BM</span>
+          </div>
+
+          <p>
+
+            Analyse fictional suspicious messages
+            and identify the manipulation tactics
+            used within each scenario.
+
+          </p>
+
           <ul class="mode-points">
-            <li>Fictional AI bot characters</li>
-            <li>Scenario-based conversations</li>
-            <li>Post-game tactic explanations and safer actions</li>
+
+            <li>Multiple-answer tactic identification</li>
+
+            <li>Correct, incorrect and missed tactics</li>
+
+            <li>Message evidence and explanations</li>
+
+            <li>Performance score and XP</li>
+
           </ul>
-          <a class="btn mode-link" href="bot-arena.html">Enter Bot Arena</a>
+
+          <a class="btn mode-link" href="bot-arena.html">
+            Enter Bot Arena
+          </a>
+
         </article>
+
+
+        <!-- MODE 3 -->
+
+        <article class="game-mode-card ai-card">
+
+          <div class="mode-icon" aria-hidden="true">03</div>
+
+          <p class="mode-kicker">
+            MODE 03 · SAFE DECISION-MAKING
+          </p>
+
+          <h3>AI Scam Challenge</h3>
+
+          <div class="mode-meta">
+            <span>3 Difficulty Levels</span>
+            <span>EN / BM</span>
+          </div>
+
+          <p>
+
+            Experience a scripted suspicious conversation
+            and choose how you would respond in a
+            realistic scam-awareness simulation.
+
+          </p>
+
+          <ul class="mode-points">
+
+            <li>Interactive simulated conversations</li>
+
+            <li>Safe and unsafe decision evaluation</li>
+
+            <li>Manipulation evidence and feedback</li>
+
+            <li>Decision-based score and XP</li>
+
+          </ul>
+
+          <a class="btn mode-link" href="ai-challenge.html">
+            Start AI Scam Challenge
+          </a>
+
+        </article>
+
       </div>
+
     </div>
+
   </section>
+
+
+  <!-- QUICK QUIZ DETAILS -->
 
   <section class="mode-detail-section" id="quick-quiz">
+
     <div class="wrap mode-detail">
+
       <div>
-        <p class="eyebrow">MODE 01</p>
-        <h2>Quick Quiz</h2>
-        <p>Test what you know with focused questions. After each answer, learn why it is safe or risky.</p>
+
+        <p class="eyebrow">MODE 01 · LEARN</p>
+
+        <h2>Build your foundational knowledge</h2>
+
+        <p>
+
+          Start with Quick Quiz to understand the
+          seven social engineering tactics supported
+          by ScamPause MY.
+
+          Receive explanations after every answer
+          and review your performance.
+
+        </p>
+
       </div>
+
       <div class="detail-panel">
-        <h3>Topics you can practise</h3>
+
+        <h3>Seven manipulation tactics</h3>
+
         <div class="topic-chips">
-          <span class="chip">Phishing</span>
-          <span class="chip">OTP safety</span>
-          <span class="chip">Fake websites</span>
+
           <span class="chip">Urgency</span>
-          <span class="chip">Impersonation</span>
+
+          <span class="chip">Fear</span>
+
+          <span class="chip">Authority impersonation</span>
+
+          <span class="chip">Secrecy</span>
+
           <span class="chip">Financial pressure</span>
+
+          <span class="chip">Credential requests</span>
+
+          <span class="chip">Unrealistic rewards</span>
+
         </div>
-        <p class="detail-note">Play 10 questions in English or Bahasa Melayu, get instant explanations and review your answers at the end.</p><a class="btn" href="quiz.html">Play Quick Quiz</a>
+
+        <p class="detail-note">
+
+          Seven questions, 10 points per correct answer
+          and 5 XP per correct answer.
+          Available in English and Bahasa Melayu.
+
+        </p>
+
+        <a class="btn" href="quiz.html">
+          Play Quick Quiz
+        </a>
+
       </div>
+
     </div>
+
   </section>
+
+
+  <!-- BOT ARENA DETAILS -->
 
   <section class="mode-detail-section alt" id="bot-arena">
+
     <div class="wrap mode-detail">
+
       <div>
-        <p class="eyebrow">MODE 02</p>
-        <h2>ScamPause Bot Arena</h2>
-        <p>Test fictional characters in a controlled conversation simulation. Review possible warning signs and safe decisions after each round.</p>
+
+        <p class="eyebrow">MODE 02 · ANALYSE</p>
+
+        <h2>Recognise hidden manipulation tactics</h2>
+
+        <p>
+
+          Suspicious messages can contain multiple
+          manipulation techniques at the same time.
+
+          Bot Arena challenges you to identify these
+          tactics and understand the supporting evidence.
+
+        </p>
+
       </div>
+
       <div class="detail-panel">
-        <h3>How the simulation will work</h3>
+
+        <h3>How Bot Arena works</h3>
+
         <ol class="arena-steps">
-          <li>Choose a fictional bot and scenario.</li>
-          <li>Take turns in a simulated conversation.</li>
-          <li>Review the manipulation tactics detected.</li>
-          <li>Learn safer responses and prevention tips.</li>
+
+          <li>Choose your language and difficulty.</li>
+
+          <li>Read two fictional suspicious messages.</li>
+
+          <li>Select the manipulation tactics present.</li>
+
+          <li>Review correct, incorrect and missed tactics.</li>
+
+          <li>Receive your performance score and XP.</li>
+
         </ol>
-        <p class="detail-note">All conversations remain inside the fictional game. No real payments, accounts, passwords or OTPs are involved.</p>
-        <a class="btn" href="bot-arena.html">Start Bot Arena</a>
+
+        <p class="detail-note">
+
+          Choose between Beginner, Intermediate and
+          Advanced difficulty levels.
+
+        </p>
+
+        <a class="btn" href="bot-arena.html">
+          Start Bot Arena
+        </a>
+
       </div>
+
     </div>
+
   </section>
+
+
+  <!-- AI SCAM CHALLENGE DETAILS -->
+
+  <section class="mode-detail-section" id="ai-challenge">
+
+    <div class="wrap mode-detail">
+
+      <div>
+
+        <p class="eyebrow">MODE 03 · RESPOND</p>
+
+        <h2>Make safer decisions under pressure</h2>
+
+        <p>
+
+          Recognising a suspicious message is important,
+          but knowing how to respond is equally essential.
+
+          Practise safer decisions through interactive,
+          fictional conversation scenarios.
+
+        </p>
+
+      </div>
+
+      <div class="detail-panel">
+
+        <h3>How the AI Scam Challenge works</h3>
+
+        <ol class="arena-steps">
+
+          <li>Choose your language and difficulty.</li>
+
+          <li>Receive a fictional suspicious message.</li>
+
+          <li>Select one of four possible responses.</li>
+
+          <li>Receive scripted feedback and safety guidance.</li>
+
+          <li>Review your decision, score and XP.</li>
+
+        </ol>
+
+        <p class="detail-note">
+
+          This educational simulation uses predefined
+          scenarios, scripted responses and backend
+          decision-based scoring. It is not a
+          generative AI chatbot.
+
+        </p>
+
+        <a class="btn" href="ai-challenge.html">
+          Play AI Scam Challenge
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SAFE LEARNING SECTION -->
 
   <section>
+
     <div class="wrap challenge-safety">
+
       <div>
+
         <p class="eyebrow">SAFE LEARNING</p>
+
         <h2>Practise safely. Learn responsibly.</h2>
-        <p>ScamPause Challenge is a defensive cybersecurity learning feature. Scenarios use fictional people, organisations and transactions.</p>
+
+        <p>
+
+          ScamPause Challenge is a defensive
+          cybersecurity learning feature.
+
+          All game scenarios are fictional
+          and designed to improve scam awareness.
+
+        </p>
+
       </div>
+
       <div class="safety-rules">
-        <p><strong>Never use real credentials.</strong> Do not enter real passwords, OTPs, identity numbers or banking details.</p>
-        <p><strong>Keep it fictional.</strong> Game conversations do not contact real people or organisations.</p>
-        <p><strong>Learn from the debrief.</strong> The goal is to recognise manipulation and make safer decisions.</p>
+
+        <p>
+
+          <strong>Never use real credentials.</strong>
+
+          Do not provide passwords, OTPs, identity
+          numbers or banking details.
+
+        </p>
+
+        <p>
+
+          <strong>Keep it fictional.</strong>
+
+          Simulated conversations do not contact
+          real people or organisations.
+
+        </p>
+
+        <p>
+
+          <strong>Learn from your mistakes.</strong>
+
+          Review explanations and practise safer
+          responses to suspicious requests.
+
+        </p>
+
+        <p>
+
+          <strong>Pause before taking action.</strong>
+
+          Independently verify suspicious requests
+          and seek advice from someone you trust.
+
+        </p>
+
       </div>
+
     </div>
+
   </section>
+
 </main>
 
+
 <footer>
-  <div class="wrap">ScamPause MY is a student prototype. ScamPause Challenge is an educational simulation, not a real-world scam activity.</div>
+
+  <div class="wrap">
+
+    ScamPause MY is a student cybersecurity prototype.
+
+    ScamPause Challenge provides educational
+    simulations to improve social engineering
+    awareness and safer decision-making.
+
+  </div>
+
 </footer>
+
 <script src="js/main.js"></script>
+
 </body>
 </html>

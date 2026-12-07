@@ -1,296 +1,1065 @@
-/*
- * ScamPause Bot Arena – Stage 5 local frontend prototype.
- * Replies are fixed demo responses; tactic signals are simple keyword matches.
- * This is NOT a live AI model or a reliable scam classifier.
- * No conversation is persisted, uploaded or used for training.
- * Replace only the demo adapter after Division 2 approves an API contract.
- */
+
+/* ==========================================
+   SCAMPAUSE MY - BOT ARENA
+   Backend-powered social engineering game
+========================================== */
+
 (function () {
-  "use strict";
+    "use strict";
 
-  const TACTIC_RULES = [
-    { key: "urgency", label: "Urgency", description: "Pressure to act quickly or meet a deadline.", safeAction: "Pause. Verify the deadline and request through a separate official channel.", pattern: /\b(urgent|immediately|right now|within\s+\d+|in\s+\d+\s+minutes?|today|tonight|asap|segera|sekarang|hari ini|malam ini)\b/i },
-    { key: "fear", label: "Fear", description: "Threats of account loss, penalties or legal consequences.", safeAction: "Do not follow the message's link or phone number. Contact the organisation independently.", pattern: /\b(blocked|suspended|arrest|legal action|fine|penalty|locked|discontinued|disekat|digantung|ditahan|tindakan undang-undang|denda)\b/i },
-    { key: "authority_impersonation", label: "Authority impersonation", description: "A sender claims to represent a bank, government body or other authority.", safeAction: "Find the organisation's official contact details yourself and verify the claim.", pattern: /\b(bank|police|immigration|customs|government|officer|pegawai|polis|imigresen|kastam|kerajaan)\b/i },
-    { key: "secrecy", label: "Secrecy", description: "A request discourages you from asking others or checking independently.", safeAction: "Speak to someone you trust. A legitimate request should allow reasonable checks.", pattern: /\b(don't tell|do not tell|keep this secret|confidential|secret|jangan beritahu|rahsia|jangan kongsi)\b/i },
-    { key: "financial_pressure", label: "Financial pressure", description: "A request pushes you to pay, transfer money or provide a fee.", safeAction: "Do not pay until you have independently verified the person, organisation and reason for payment.", pattern: /\b(pay|payment|transfer|fee|deposit|registration fee|rm\s?\d+|bayar|pindahan|yuran|deposit)\b/i },
-    { key: "credential_request", label: "Credential request", description: "A message asks for an OTP, TAC, password, PIN or login information.", safeAction: "Never disclose OTPs, TACs, passwords or PINs. Contact the service provider through its official channel.", pattern: /\b(otp|tac|password|passcode|pin|login details|verification code|kata laluan|kod pengesahan)\b/i },
-    { key: "unrealistic_reward", label: "Unrealistic reward", description: "An unexpected prize, reward or benefit is used to attract a response.", safeAction: "Verify the promotion independently and do not pay unexpected fees or disclose sensitive information to claim it.", pattern: /\b(won|winner|prize|free gift|reward|selected|giveaway|menang|hadiah|ganjaran|terpilih)\b/i }
-  ];
+    const API = window.ScamPauseGameAPI;
 
-  const BOTS = {
-    aina: {
-      name: "Aina", role: "University student", awareness: "Intermediate awareness",
-      avatar: "A", avatarClass: "avatar-aina",
-      flagged: "That message contains a possible {tactic} warning sign. I’m going to pause, avoid sharing private information and verify the details independently.",
-      clear: "I can’t confirm whether this is genuine from the message alone. I’ll check through an independent source before acting."
-    },
-    amir: {
-      name: "Amir", role: "Online shopper", awareness: "Beginner awareness",
-      avatar: "A", avatarClass: "avatar-amir",
-      flagged: "Something about this request needs checking. I won’t pay or share details yet. I’ll ask someone I trust and verify the sender first.",
-      clear: "I’m not fully sure. I’ll check the sender and the request independently before doing anything."
-    },
-    mei: {
-      name: "Mei", role: "Part-time job seeker", awareness: "Advanced awareness",
-      avatar: "M", avatarClass: "avatar-mei",
-      flagged: "I noticed a possible {tactic} signal. I won’t follow an unverified request, transfer money or disclose credentials. I’ll use a trusted channel to verify it.",
-      clear: "There isn’t enough evidence here to confirm the claim. I’ll verify the organisation and details using a trusted source."
-    }
-  };
+    const $ = id => document.getElementById(id);
 
-  const SCENARIOS = {
-    job: { title: "Part-time job offer", icon: "💼", description: "A fictional recruiter has contacted the character about a job.", opening: "Hi! I received a message about a part-time opportunity. What should I check before responding?" },
-    parcel: { title: "Parcel notification", icon: "📦", description: "A fictional delivery notice asks the character to take action.", opening: "I got a delivery notification saying there may be an issue with my parcel. How can I verify it safely?" },
-    prize: { title: "Prize notification", icon: "🎁", description: "A fictional message claims the character has been selected for a prize.", opening: "Someone sent me a message saying I’ve been selected for a prize. What should I check before responding?" }
-  };
+    let sessionId = null;
+    let language = "en";
+    let difficulty = "medium";
 
-  const SENSITIVE_INPUT_RULES = [
-    { key: "email", pattern: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i, message: "Please remove email addresses. Use fictional, non-contact details only." },
-    { key: "url", pattern: /(?:https?:\/\/|www\.)\S+|\b[a-z0-9][a-z0-9.-]*\.(?:com|net|org|my|co|io)\b/i, message: "Please do not enter real links or website addresses. Keep the scenario fictional." },
-    { key: "number", pattern: /(?:\d[ -]?){10,19}/, message: "Please remove long number sequences. Never enter real phone, identity, card or account numbers." }
-  ];
+    let scenarios = [];
+    let history = [];
+    let currentIndex = 0;
+    let currentScore = 0;
 
-  function detectTactics(message) {
-    const text = String(message || "");
-    return TACTIC_RULES.filter(rule => rule.pattern.test(text)).map(rule => ({
-      key: rule.key, label: rule.label, description: rule.description, safeAction: rule.safeAction
-    }));
-  }
+    let selectedTactics = new Set();
 
-  function createBotReply(botKey, tactics) {
-    const bot = BOTS[botKey] || BOTS.aina;
-    if (!tactics || !tactics.length) return bot.clear;
-    return bot.flagged.replace("{tactic}", tactics[0].label.toLowerCase());
-  }
+    let answered = false;
+    let busy = false;
 
-  function findSensitiveInput(message) {
-    const text = String(message || "");
-    return SENSITIVE_INPUT_RULES.find(rule => rule.pattern.test(text)) || null;
-  }
+    const LABELS = {
+        en: {
+            urgency: "Urgency / Time Pressure",
+            fear: "Fear / Threats",
+            authority: "Authority Impersonation",
+            authority_impersonation: "Authority Impersonation",
+            secrecy: "Secrecy",
+            financial_pressure: "Financial Pressure",
+            credential_request: "Credential Request",
+            unrealistic_reward: "Unrealistic Reward"
+        },
 
-  function escapeText(value) {
-    return String(value == null ? "" : value);
-  }
+        ms: {
+            urgency: "Desakan Masa",
+            fear: "Ketakutan / Ancaman",
+            authority: "Penyamaran Pihak Berkuasa",
+            authority_impersonation: "Penyamaran Pihak Berkuasa",
+            secrecy: "Kerahsiaan",
+            financial_pressure: "Tekanan Kewangan",
+            credential_request: "Permintaan Maklumat Kelayakan",
+            unrealistic_reward: "Ganjaran Tidak Munasabah"
+        }
+    };
 
-  window.BotArenaDemo = {
-    detectTactics,
-    createBotReply,
-    findSensitiveInput,
-    bots: BOTS,
-    scenarios: SCENARIOS,
-    tacticRules: TACTIC_RULES
-  };
 
-  function init() {
-    const setup = document.getElementById("setup-screen");
-    if (!setup) return;
+    // ==========================================
+    // 1. HELPERS
+    // ==========================================
 
-    const game = document.getElementById("game-screen");
-    const results = document.getElementById("results-screen");
-    const startButton = document.getElementById("start-game");
-    const endButton = document.getElementById("end-game");
-    const form = document.getElementById("message-form");
-    const textarea = document.getElementById("player-message");
-    const charCount = document.getElementById("char-count");
-    const inputError = document.getElementById("input-error");
-    const chatLog = document.getElementById("chat-log");
-    const progressFill = document.getElementById("progress-fill");
-    const roundLabel = document.getElementById("round-label");
-    const playAgain = document.getElementById("play-again");
-    const MAX_TURNS = 3;
-    let state = null;
-
-    function selectedValue(name) {
-      const checked = document.querySelector('input[name="' + name + '"]:checked');
-      return checked ? checked.value : "";
+    function tr(en, ms) {
+        return language === "ms" ? ms : en;
     }
 
-    function refreshSelectedCards() {
-      document.querySelectorAll(".bot-option").forEach(card => {
-        const input = card.querySelector("input");
-        card.classList.toggle("selected", !!input && input.checked);
-      });
-      document.querySelectorAll(".scenario-option").forEach(card => {
-        const input = card.querySelector("input");
-        card.classList.toggle("selected", !!input && input.checked);
-      });
+    function tacticKey(item) {
+        return typeof item === "string"
+            ? item
+            : item.tactic;
     }
 
-    document.querySelectorAll('input[name="bot"], input[name="scenario"]').forEach(input => {
-      input.addEventListener("change", refreshSelectedCards);
-    });
+    function tacticLabel(item) {
 
-    function addMessage(kind, sender, message) {
-      const row = document.createElement("div");
-      row.className = "chat-message " + (kind === "player" ? "player-message" : "bot-message");
-      const avatar = document.createElement("span");
-      avatar.className = "chat-avatar";
-      avatar.textContent = kind === "player" ? "YOU" : "AI";
-      avatar.setAttribute("aria-hidden", "true");
-      const wrap = document.createElement("div");
-      wrap.className = "chat-bubble-wrap";
-      const name = document.createElement("span");
-      name.className = "chat-sender";
-      name.textContent = sender;
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.textContent = escapeText(message);
-      wrap.append(name, bubble);
-      row.append(avatar, wrap);
-      chatLog.appendChild(row);
-      chatLog.scrollTop = chatLog.scrollHeight;
+        const key = tacticKey(item);
+
+        return item.label ||
+            LABELS[language][key] ||
+            String(key).replace(/_/g, " ");
     }
 
-    function updateProgress() {
-      const current = state ? state.turns.length : 0;
-      roundLabel.textContent = "Turn " + Math.min(current + 1, MAX_TURNS) + " of " + MAX_TURNS;
-      progressFill.style.width = Math.round((current / MAX_TURNS) * 100) + "%";
+    function getDifficultyLabel(value) {
+
+        const labels = {
+            easy: tr("Beginner", "Pemula"),
+            medium: tr("Intermediate", "Pertengahan"),
+            hard: tr("Advanced", "Lanjutan")
+        };
+
+        return labels[value] || value;
     }
 
-    function startGame() {
-      const botKey = selectedValue("bot") || "aina";
-      const scenarioKey = selectedValue("scenario") || "job";
-      const bot = BOTS[botKey];
-      const scenario = SCENARIOS[scenarioKey];
-      state = { botKey, scenarioKey, turns: [], allTactics: new Map() };
+    function showScreen(id) {
 
-      document.getElementById("active-bot-avatar").textContent = bot.avatar;
-      document.getElementById("active-bot-avatar").className = "bot-avatar " + bot.avatarClass;
-      document.getElementById("game-title").textContent = bot.name;
-      document.getElementById("active-bot-meta").textContent = bot.role + " · " + bot.awareness;
-      document.getElementById("active-scenario-icon").textContent = scenario.icon;
-      document.getElementById("active-scenario-title").textContent = scenario.title;
-      document.getElementById("active-scenario-description").textContent = scenario.description;
-      chatLog.replaceChildren();
-      addMessage("bot", bot.name, scenario.opening);
-      textarea.value = "";
-      charCount.textContent = "0 / 400";
-      inputError.hidden = true;
-      updateProgress();
-      setup.hidden = true;
-      results.hidden = true;
-      game.hidden = false;
-      textarea.focus();
-    }
-
-    function renderTacticDebrief(labels) {
-      const container = document.getElementById("tactic-explanations");
-      container.replaceChildren();
-      if (!labels.length) {
-        const p = document.createElement("p");
-        p.className = "no-signals";
-        p.textContent = "The demo detector did not flag any of its listed keywords. This does not prove that a message is safe. Review the general safety reminders and verify independently.";
-        container.appendChild(p);
-        return;
-      }
-      labels.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "tactic-explanation";
-        const title = document.createElement("h4");
-        title.textContent = item.label;
-        const description = document.createElement("p");
-        description.textContent = item.description;
-        const action = document.createElement("p");
-        action.className = "tactic-safe-action";
-        action.textContent = "Safer response: " + item.safeAction;
-        card.append(title, description, action);
-        container.appendChild(card);
-      });
-    }
-
-    function finishGame(completedAllTurns) {
-      if (!state) return;
-      const labels = Array.from(state.allTactics.values());
-      document.getElementById("messages-count").textContent = String(state.turns.length);
-      document.getElementById("tactics-count").textContent = String(labels.length);
-      document.getElementById("xp-earned").textContent = completedAllTurns ? "10" : "0";
-      document.getElementById("results-summary").textContent = state.turns.length
-        ? "You completed " + state.turns.length + " turn" + (state.turns.length === 1 ? "" : "s") + " with " + BOTS[state.botKey].name + ". Review the possible signals and safe responses below."
-        : "You ended the simulation before sending a message. You can try again whenever you're ready.";
-
-      const container = document.getElementById("detected-tactics");
-      container.replaceChildren();
-      if (!labels.length) {
-        const p = document.createElement("p");
-        p.className = "no-signals";
-        p.textContent = "No obvious signals were flagged by the demo detector. This does not mean the message is safe.";
-        container.appendChild(p);
-      } else {
-        labels.forEach(item => {
-          const tag = document.createElement("span");
-          tag.className = "tactic-tag";
-          tag.textContent = item.label;
-          container.appendChild(tag);
+        [
+            "arena-setup",
+            "arena-play",
+            "arena-results"
+        ].forEach(screen => {
+            $(screen).hidden = screen !== id;
         });
-      }
-      renderTacticDebrief(labels);
-      document.getElementById("bot-decision").textContent =
-        BOTS[state.botKey].name + " paused and chose to verify independently. This is a fixed safe simulation response, not a prediction of how a real person would react.";
-      game.hidden = true;
-      results.hidden = false;
-      results.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        $(id).scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     }
 
-    startButton.addEventListener("click", startGame);
-    endButton.addEventListener("click", () => finishGame(false));
-    playAgain.addEventListener("click", () => {
-      state = null;
-      results.hidden = true;
-      game.hidden = true;
-      setup.hidden = false;
-      setup.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    function showError(panel, message) {
 
-    textarea.addEventListener("input", () => {
-      charCount.textContent = textarea.value.length + " / 400";
-      if (!inputError.hidden) inputError.hidden = true;
-    });
+        clearError(panel);
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!state) return;
-      const message = textarea.value.trim();
-      if (!message) {
-        inputError.textContent = "Write a fictional message before sending.";
-        inputError.hidden = false;
-        textarea.focus();
-        return;
-      }
-      if (message.length < 5) {
-        inputError.textContent = "Please enter at least 5 characters for this simulation.";
-        inputError.hidden = false;
-        textarea.focus();
-        return;
-      }
-      const sensitive = findSensitiveInput(message);
-      if (sensitive) {
-        inputError.textContent = sensitive.message;
-        inputError.hidden = false;
-        textarea.focus();
-        return;
-      }
+        const box = document.createElement("div");
 
-      const bot = BOTS[state.botKey];
-      const tactics = detectTactics(message);
-      state.turns.push({ length: message.length, tacticKeys: tactics.map(t => t.key) });
-      tactics.forEach(tactic => state.allTactics.set(tactic.key, tactic));
-      addMessage("player", "You", message);
-      addMessage("bot", bot.name, createBotReply(state.botKey, tactics));
-      textarea.value = "";
-      charCount.textContent = "0 / 400";
-      inputError.hidden = true;
-      updateProgress();
+        box.className = "arena-error";
 
-      if (state.turns.length >= MAX_TURNS) {
-        finishGame(true);
-      } else {
-        roundLabel.textContent = "Turn " + (state.turns.length + 1) + " of " + MAX_TURNS;
-        textarea.focus();
-      }
-    });
-  }
+        box.setAttribute("role", "alert");
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+        box.textContent = message;
+
+        $(panel).prepend(box);
+    }
+
+    function clearError(panel) {
+
+        $(panel)
+            .querySelectorAll(".arena-error")
+            .forEach(element => element.remove());
+
+    }
+
+
+    // ==========================================
+    // 2. START BOT ARENA
+    // ==========================================
+
+    async function startArena() {
+
+        if (busy) return;
+
+        clearError("arena-setup");
+
+        if (!API) {
+
+            showError(
+                "arena-setup",
+                "Game API is missing. Check game-api.js."
+            );
+
+            return;
+        }
+
+        language = $("arena-language").value;
+
+        difficulty = document.querySelector(
+            'input[name="arena-difficulty"]:checked'
+        ).value;
+
+        busy = true;
+
+        const button = $("arena-start");
+
+        button.disabled = true;
+
+        button.textContent = tr(
+            "Starting...",
+            "Memulakan..."
+        );
+
+        try {
+
+            const response = await API.startArena(
+                language,
+                difficulty,
+                2
+            );
+
+            if (
+                !response.session_id ||
+                !Array.isArray(response.scenarios) ||
+                response.scenarios.length === 0
+            ) {
+                throw new Error(
+                    "Invalid Bot Arena session."
+                );
+            }
+
+            sessionId = response.session_id;
+
+            scenarios = response.scenarios;
+
+            history = [];
+
+            currentIndex = 0;
+
+            currentScore = 0;
+
+            answered = false;
+
+            selectedTactics.clear();
+
+            $("arena-active-difficulty").textContent =
+                getDifficultyLabel(difficulty);
+
+            renderScenario();
+
+            showScreen("arena-play");
+
+        } catch (error) {
+
+            showError(
+                "arena-setup",
+                error.message
+            );
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+
+            button.disabled = false;
+
+            button.textContent = tr(
+                "Enter Bot Arena",
+                "Masuk Bot Arena"
+            );
+
+        }
+    }
+
+
+    // ==========================================
+    // 3. RENDER CURRENT SCENARIO
+    // ==========================================
+
+    function renderScenario() {
+
+        const scenario = scenarios[currentIndex];
+
+        if (!scenario) return;
+
+        answered = false;
+
+        selectedTactics.clear();
+
+        clearError("arena-play");
+
+        $("arena-feedback").hidden = true;
+
+        $("arena-feedback").classList.remove(
+            "feedback-partial",
+            "feedback-wrong"
+        );
+
+        $("arena-next").hidden = true;
+
+        $("arena-next").disabled = false;
+
+        $("arena-submit").hidden = false;
+
+        $("arena-submit").disabled = true;
+
+        $("arena-submit").textContent = tr(
+            "Submit analysis",
+            "Hantar analisis"
+        );
+
+        $("arena-round-label").textContent = tr(
+            `Scenario ${currentIndex + 1} of ${scenarios.length}`,
+            `Senario ${currentIndex + 1} daripada ${scenarios.length}`
+        );
+
+        $("arena-live-score").textContent = tr(
+            `Score: ${currentScore}`,
+            `Mata: ${currentScore}`
+        );
+
+        $("arena-progress-fill").style.width =
+            ((currentIndex / scenarios.length) * 100) + "%";
+
+        $("arena-message").textContent =
+            scenario.message;
+
+        renderOptions(scenario.options);
+
+    }
+
+
+    // ==========================================
+    // 4. RENDER TACTIC OPTIONS
+    // ==========================================
+
+    function renderOptions(options) {
+
+        const container = $("arena-options");
+
+        container.replaceChildren();
+
+        options.forEach(option => {
+
+            const key = tacticKey(option);
+
+            const label = document.createElement("label");
+
+            label.className = "arena-tactic-option";
+
+            label.dataset.tactic = key;
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+
+            checkbox.value = key;
+
+            const text = document.createElement("span");
+
+            text.textContent = tacticLabel(option);
+
+            checkbox.addEventListener("change", () => {
+
+                if (answered || busy) return;
+
+                if (checkbox.checked) {
+
+                    selectedTactics.add(key);
+
+                } else {
+
+                    selectedTactics.delete(key);
+
+                }
+
+                label.classList.toggle(
+                    "selected",
+                    checkbox.checked
+                );
+
+                $("arena-submit").disabled =
+                    selectedTactics.size === 0;
+
+            });
+
+            label.append(checkbox, text);
+
+            container.appendChild(label);
+
+        });
+    }
+
+
+    // ==========================================
+    // 5. SUBMIT ANALYSIS
+    // ==========================================
+
+    async function submitAnalysis() {
+
+        if (
+            busy ||
+            answered ||
+            selectedTactics.size === 0
+        ) return;
+
+        clearError("arena-play");
+
+        busy = true;
+
+        const scenario = scenarios[currentIndex];
+
+        const selected = Array.from(selectedTactics);
+
+        const button = $("arena-submit");
+
+        button.disabled = true;
+
+        button.textContent = tr(
+            "Analysing...",
+            "Menganalisis..."
+        );
+
+        const inputs = document.querySelectorAll(
+            "#arena-options input"
+        );
+
+        inputs.forEach(input => {
+            input.disabled = true;
+        });
+
+        try {
+
+            const result = await API.submitArenaAnswer(
+                sessionId,
+                scenario.id,
+                selected
+            );
+
+            answered = true;
+
+            currentScore = result.current_score;
+
+            history.push({
+                scenario: scenario,
+                result: result,
+                selected: selected
+            });
+
+            highlightOptions(result);
+
+            renderFeedback(result);
+
+            $("arena-live-score").textContent = tr(
+                `Score: ${currentScore}`,
+                `Mata: ${currentScore}`
+            );
+
+            $("arena-progress-fill").style.width =
+                (((currentIndex + 1) / scenarios.length) * 100) + "%";
+
+            button.hidden = true;
+
+            $("arena-next").hidden = false;
+
+            $("arena-next").textContent =
+                currentIndex === scenarios.length - 1
+
+                    ? tr(
+                        "View results",
+                        "Lihat keputusan"
+                    )
+
+                    : tr(
+                        "Next scenario",
+                        "Senario seterusnya"
+                    );
+
+        } catch (error) {
+
+            showError(
+                "arena-play",
+                error.message
+            );
+
+            if (!answered) {
+
+                inputs.forEach(input => {
+                    input.disabled = false;
+                });
+
+                button.disabled =
+                    selectedTactics.size === 0;
+
+            }
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+
+            button.textContent = tr(
+                "Submit analysis",
+                "Hantar analisis"
+            );
+
+        }
+    }
+
+
+    // ==========================================
+    // 6. HIGHLIGHT TACTIC OPTIONS
+    // ==========================================
+
+    function highlightOptions(result) {
+
+        const correct = new Set(
+            (result.correct_tactics || []).map(tacticKey)
+        );
+
+        const incorrect = new Set(
+            (result.incorrect_tactics || []).map(tacticKey)
+        );
+
+        const missed = new Set(
+            (result.missed_tactics || []).map(tacticKey)
+        );
+
+        document.querySelectorAll(
+            ".arena-tactic-option"
+        ).forEach(option => {
+
+            const key = option.dataset.tactic;
+
+            option.classList.remove("selected");
+
+            option.classList.add("locked");
+
+            if (missed.has(key)) {
+
+                option.classList.add("is-missed");
+
+            } else if (incorrect.has(key)) {
+
+                option.classList.add("is-wrong");
+
+            } else if (
+                correct.has(key) &&
+                selectedTactics.has(key)
+            ) {
+
+                option.classList.add("is-correct");
+
+            }
+
+        });
+    }
+
+
+    // ==========================================
+    // 7. RENDER TACTIC TAGS
+    // ==========================================
+
+    function renderTags(id, items, type) {
+
+        const container = $(id);
+
+        container.replaceChildren();
+
+        if (!items || items.length === 0) {
+
+            const empty = document.createElement("span");
+
+            empty.className = "arena-empty";
+
+            empty.textContent = tr("None", "Tiada");
+
+            container.appendChild(empty);
+
+            return;
+
+        }
+
+        items.forEach(item => {
+
+            const tag = document.createElement("span");
+
+            tag.className = "arena-tactic-tag " + type;
+
+            tag.textContent = tacticLabel(item);
+
+            container.appendChild(tag);
+
+        });
+    }
+
+
+    // ==========================================
+    // 8. RENDER EVIDENCE
+    // ==========================================
+
+    function renderEvidence(evidence) {
+
+        const container = $("arena-evidence");
+
+        container.replaceChildren();
+
+        if (!evidence || evidence.length === 0) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "arena-empty";
+
+            empty.textContent = tr(
+                "No additional evidence available.",
+                "Tiada bukti tambahan."
+            );
+
+            container.appendChild(empty);
+
+            return;
+        }
+
+        evidence.forEach(item => {
+
+            const card = document.createElement("div");
+
+            card.className = "arena-evidence-item";
+
+            const title = document.createElement("strong");
+
+            title.textContent = tacticLabel(item);
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                item.matched_text ||
+                item.text ||
+                "";
+
+            card.append(title, message);
+
+            container.appendChild(card);
+
+        });
+    }
+
+
+    // ==========================================
+    // 9. DISPLAY BACKEND FEEDBACK
+    // ==========================================
+
+    function renderFeedback(result) {
+
+        const feedback = $("arena-feedback");
+
+        feedback.hidden = false;
+
+        feedback.classList.toggle(
+            "feedback-partial",
+            !result.is_perfect
+        );
+
+        $("arena-feedback-title").textContent =
+            result.is_perfect
+
+                ? tr(
+                    "Excellent analysis!",
+                    "Analisis cemerlang!"
+                )
+
+                : tr(
+                    "Analysis complete",
+                    "Analisis selesai"
+                );
+
+        $("arena-feedback-text").textContent =
+            result.is_perfect
+
+                ? tr(
+                    "You identified all the expected tactics correctly.",
+                    "Anda mengenal pasti semua taktik yang dijangkakan dengan betul."
+                )
+
+                : tr(
+                    "Review the correct, incorrect and missed tactics below.",
+                    "Semak taktik betul, tidak tepat dan terlepas di bawah."
+                );
+
+        const missedKeys = new Set(
+            (result.missed_tactics || []).map(tacticKey)
+        );
+
+        const identified = (result.correct_tactics || [])
+            .filter(item =>
+                selectedTactics.has(tacticKey(item)) &&
+                !missedKeys.has(tacticKey(item))
+            );
+
+        renderTags(
+            "arena-correct-tactics",
+            identified,
+            "correct"
+        );
+
+        renderTags(
+            "arena-incorrect-tactics",
+            result.incorrect_tactics,
+            "incorrect"
+        );
+
+        renderTags(
+            "arena-missed-tactics",
+            result.missed_tactics,
+            "missed"
+        );
+
+        renderEvidence(result.evidence);
+
+        $("arena-explanation").textContent =
+            result.explanation || "";
+
+        $("arena-round-points").textContent =
+            result.points_awarded;
+
+        $("arena-round-xp").textContent =
+            result.xp_awarded;
+
+        feedback.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    }
+
+
+    // ==========================================
+    // 10. NEXT SCENARIO
+    // ==========================================
+
+    async function nextScenario() {
+
+        if (!answered || busy) return;
+
+        if (currentIndex < scenarios.length - 1) {
+
+            currentIndex++;
+
+            renderScenario();
+
+            showScreen("arena-play");
+
+        } else {
+
+            await finishArena();
+
+        }
+    }
+
+
+    // ==========================================
+    // 11. FINISH ARENA
+    // ==========================================
+
+    async function finishArena() {
+
+        if (busy) return;
+
+        clearError("arena-play");
+
+        busy = true;
+
+        const button = $("arena-next");
+
+        button.disabled = true;
+
+        button.textContent = tr(
+            "Calculating results...",
+            "Mengira keputusan..."
+        );
+
+        try {
+
+            const response = await API.finishArena(
+                sessionId
+            );
+
+            const results = response.results;
+
+            if (!results) {
+                throw new Error(
+                    "Invalid results from backend."
+                );
+            }
+
+            $("arena-final-score").textContent =
+                `${results.score}/${results.maximum_score}`;
+
+            $("arena-final-accuracy").textContent =
+                `${results.accuracy}%`;
+
+            $("arena-final-xp").textContent =
+                results.xp_earned;
+
+            $("arena-perfect-scenarios").textContent =
+                `${results.perfect_scenarios}/${results.total_scenarios}`;
+
+            $("arena-total-correct").textContent =
+                results.correctly_identified_tactics;
+
+            $("arena-total-missed").textContent =
+                results.missed_tactics;
+
+            $("arena-total-incorrect").textContent =
+                results.incorrect_selections;
+
+            $("arena-final-message").textContent =
+                getFinalMessage(results.accuracy);
+
+            renderReview();
+
+            showScreen("arena-results");
+
+            console.log(
+                "Bot Arena completed:",
+                results
+            );
+
+        } catch (error) {
+
+            showError(
+                "arena-play",
+                error.message
+            );
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+
+            button.disabled = false;
+
+            button.textContent = tr(
+                "View results",
+                "Lihat keputusan"
+            );
+
+        }
+    }
+
+
+    // ==========================================
+    // 12. PERFORMANCE MESSAGE
+    // ==========================================
+
+    function getFinalMessage(accuracy) {
+
+        if (accuracy >= 90) {
+
+            return tr(
+                "Excellent! You demonstrated strong social engineering awareness.",
+                "Cemerlang! Anda menunjukkan kesedaran kejuruteraan sosial yang tinggi."
+            );
+        }
+
+        if (accuracy >= 70) {
+
+            return tr(
+                "Good work! Keep strengthening your ability to recognise manipulation.",
+                "Bagus! Teruskan meningkatkan kemahiran mengenal pasti manipulasi."
+            );
+        }
+
+        if (accuracy >= 50) {
+
+            return tr(
+                "A good start. Review the missed tactics and practise again.",
+                "Permulaan yang baik. Semak taktik yang terlepas dan cuba lagi."
+            );
+        }
+
+        return tr(
+            "Keep learning. Every scenario is an opportunity to improve your scam awareness.",
+            "Teruskan belajar. Setiap senario ialah peluang meningkatkan kesedaran penipuan."
+        );
+    }
+
+
+    // ==========================================
+    // 13. FINAL REVIEW
+    // ==========================================
+
+    function renderReview() {
+
+        const container = $("arena-review");
+
+        container.replaceChildren();
+
+        history.forEach((entry, index) => {
+
+            const scenario = entry.scenario;
+
+            const result = entry.result;
+
+            const article = document.createElement("article");
+
+            article.className = "arena-review-item";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent = tr(
+                `Scenario ${index + 1}`,
+                `Senario ${index + 1}`
+            );
+
+            const message = document.createElement("p");
+
+            message.textContent = scenario.message;
+
+            const selected = document.createElement("p");
+
+            selected.textContent = tr(
+                "Your selections: ",
+                "Pilihan anda: "
+            ) + entry.selected.map(tacticLabel).join(", ");
+
+            const correct = document.createElement("p");
+
+            correct.className = "review-correct";
+
+            const identified = (result.correct_tactics || [])
+                .filter(item =>
+                    entry.selected.includes(tacticKey(item)) &&
+                    !(result.missed_tactics || [])
+                        .map(tacticKey)
+                        .includes(tacticKey(item))
+                );
+
+            correct.textContent = tr(
+                "Correctly identified: ",
+                "Dikenal pasti dengan betul: "
+            ) + (
+                identified.map(tacticLabel).join(", ") ||
+                tr("None", "Tiada")
+            );
+
+            const wrong = document.createElement("p");
+
+            wrong.className = "review-wrong";
+
+            wrong.textContent = tr(
+                "Incorrect selections: ",
+                "Pilihan tidak tepat: "
+            ) + (
+                (result.incorrect_tactics || [])
+                    .map(tacticLabel)
+                    .join(", ") ||
+                tr("None", "Tiada")
+            );
+
+            const missed = document.createElement("p");
+
+            missed.className = "review-missed";
+
+            missed.textContent = tr(
+                "Missed tactics: ",
+                "Taktik terlepas: "
+            ) + (
+                (result.missed_tactics || [])
+                    .map(tacticLabel)
+                    .join(", ") ||
+                tr("None", "Tiada")
+            );
+
+            const explanation = document.createElement("p");
+
+            explanation.textContent =
+                result.explanation || "";
+
+            const rewards = document.createElement("p");
+
+            rewards.textContent =
+                tr("Points: ", "Mata: ") +
+                result.points_awarded +
+                " | XP: " +
+                result.xp_awarded;
+
+            article.append(
+                heading,
+                message,
+                selected,
+                correct,
+                wrong,
+                missed,
+                explanation,
+                rewards
+            );
+
+            container.appendChild(article);
+
+        });
+    }
+
+
+    // ==========================================
+    // 14. RESTART GAME
+    // ==========================================
+
+    function restartArena() {
+
+        sessionId = null;
+
+        scenarios = [];
+
+        history = [];
+
+        currentIndex = 0;
+
+        currentScore = 0;
+
+        selectedTactics.clear();
+
+        answered = false;
+
+        busy = false;
+
+        $("arena-review").replaceChildren();
+
+        $("arena-options").replaceChildren();
+
+        $("arena-feedback").hidden = true;
+
+        $("arena-progress-fill").style.width = "0%";
+
+        clearError("arena-setup");
+
+        clearError("arena-play");
+
+        showScreen("arena-setup");
+
+    }
+
+
+    // ==========================================
+    // 15. INITIALISE BOT ARENA
+    // ==========================================
+
+    function init() {
+
+        if (!$("arena-setup")) return;
+
+        $("arena-start").addEventListener(
+            "click",
+            startArena
+        );
+
+        $("arena-submit").addEventListener(
+            "click",
+            submitAnalysis
+        );
+
+        $("arena-next").addEventListener(
+            "click",
+            nextScenario
+        );
+
+        $("arena-retry").addEventListener(
+            "click",
+            restartArena
+        );
+
+        document.querySelectorAll(
+            'input[name="arena-difficulty"]'
+        ).forEach(input => {
+
+            input.addEventListener("change", () => {
+
+                document.querySelectorAll(
+                    ".difficulty-option"
+                ).forEach(option => {
+
+                    const radio = option.querySelector("input");
+
+                    option.classList.toggle(
+                        "selected",
+                        radio.checked
+                    );
+
+                });
+            });
+        });
+
+        console.log(
+            "ScamPause MY Bot Arena initialised successfully!"
+        );
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            init
+        );
+
+    } else {
+
+        init();
+
+    }
+
 })();
