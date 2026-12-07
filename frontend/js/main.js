@@ -71,9 +71,56 @@ window.SP = {
     return s < 3 ? SP.LEVELS.LOW_CONCERN : s < 6 ? SP.LEVELS.NEEDS_VERIFICATION : SP.LEVELS.HIGH_CONCERN;
   }
 };
+
+
 document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.querySelector(".menu-btn"), nav = document.querySelector("nav.main");
-  if (btn) btn.addEventListener("click", () => btn.setAttribute("aria-expanded", nav.classList.toggle("open")));
+  const btn = document.querySelector(".menu-btn");
+  const nav = document.querySelector("nav.main");
+
+  if (btn && nav) {
+    btn.addEventListener("click", () => {
+      btn.setAttribute("aria-expanded", nav.classList.toggle("open"));
+    });
+  }
+
   const here = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll("nav.main a").forEach(a => { if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); });
+
+  document.querySelectorAll("nav.main a").forEach(a => {
+    if (a.getAttribute("href") === here) {
+      a.setAttribute("aria-current", "page");
+    }
+  });
+
+  // Preserve real backend settings across page navigation
+  const current = new URLSearchParams(location.search);
+
+  if (current.get("mock") === "0") {
+    function preserveBackendParams(link) {
+      const raw = link.getAttribute("href");
+
+      if (!raw || raw.startsWith("#")) return;
+
+      const target = new URL(raw, location.href);
+
+      if (target.origin !== location.origin ||
+          !target.pathname.endsWith(".html")) return;
+
+      target.searchParams.set("mock", "0");
+
+      const api = current.get("api");
+      if (api) {
+        target.searchParams.set("api", api);
+      }
+
+      link.href = target.pathname + target.search + target.hash;
+    }
+
+    document.querySelectorAll("a[href]").forEach(preserveBackendParams);
+
+    // Also handle links generated dynamically by JavaScript
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a[href]");
+      if (link) preserveBackendParams(link);
+    });
+  }
 });

@@ -37,7 +37,7 @@
     try {
       const r = await ScamAPI.analyze(m, $("lang").value);
       if (!SP.store.save(m, r, k.hit)) throw new Error("Your browser is blocking temporary storage, so results can’t be shown. Allow site data for this page and try again.");
-      location.href = "results.html";
+      location.href = "results.html" + location.search;
     } catch (x) { loading(false); showErr(x.message); }
   });
 })();
