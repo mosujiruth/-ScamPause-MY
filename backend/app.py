@@ -3,13 +3,14 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 # ==========================================
-# IMPORT EXISTING AI INTELLIGENCE
+# 1. IMPORT AI INTELLIGENCE ENGINE
 # ==========================================
 
 from intelligence.risk_assessment import assess_risk
 
+
 # ==========================================
-# IMPORT SCAMPAUSE CHALLENGE GAME ENGINE
+# 2. IMPORT QUIZ ENGINE
 # ==========================================
 
 from game.quiz_engine import (
@@ -17,7 +18,12 @@ from game.quiz_engine import (
     submit_answer,
     finish_quiz
 )
-# Bot Arena Game Engine
+
+
+# ==========================================
+# 3. IMPORT BOT ARENA ENGINE
+# ==========================================
+
 from game.arena_engine import (
     start_arena,
     submit_arena_answer,
@@ -26,29 +32,38 @@ from game.arena_engine import (
 
 
 # ==========================================
-# 1. INITIALISE FLASK APPLICATION
+# 4. IMPORT AI SCAM CHALLENGE ENGINE
+# ==========================================
+
+from game.ai_challenge_engine import (
+    start_challenge,
+    submit_challenge_action,
+    finish_challenge
+)
+
+
+# ==========================================
+# 5. INITIALISE FLASK APPLICATION
 # ==========================================
 
 app = Flask(__name__)
 
-# Development CORS configuration
 CORS(app)
 
 
 # ==========================================
-# FRONTEND RESPONSE ADAPTER
+# 6. FRONTEND RESPONSE ADAPTER
 # ==========================================
 
 def build_frontend_fields(message, analysis_result):
 
-    # Convert backend risk score (0-100)
-    # into frontend score (0-10)
+    risk_score = float(
+        analysis_result.get("risk_score", 0)
+    )
 
-    risk_score = float(analysis_result.get("risk_score", 0))
-
-    frontend_score = round(risk_score / 10, 1)
-
-    # Map backend risk levels to frontend levels
+    frontend_score = round(
+        risk_score / 10, 1
+    )
 
     if risk_score >= 55:
         concern_level = "HIGH_CONCERN"
@@ -59,15 +74,11 @@ def build_frontend_fields(message, analysis_result):
     else:
         concern_level = "LOW_CONCERN"
 
-    # Use final hybrid risk assessment
-
     message_prediction = (
         "spam_or_suspicious_like"
         if risk_score >= 25
         else "legitimate_like"
     )
-
-    # Map backend tactic names to frontend names
 
     def map_tactic(tactic):
 
@@ -76,8 +87,6 @@ def build_frontend_fields(message, analysis_result):
         }
 
         return aliases.get(tactic, tactic)
-
-    # Organise evidence by tactic
 
     evidence_by_tactic = {}
 
@@ -92,7 +101,10 @@ def build_frontend_fields(message, analysis_result):
         if not isinstance(tactic, str):
             continue
 
-        if not isinstance(matched_text, str) or not matched_text.strip():
+        if (
+            not isinstance(matched_text, str)
+            or not matched_text.strip()
+        ):
             continue
 
         if matched_text.casefold() not in message.casefold():
@@ -107,14 +119,9 @@ def build_frontend_fields(message, analysis_result):
             evidence_by_tactic[tactic].append(matched_text)
 
             pressure_map.append({
-
                 "tactic": frontend_tactic,
-
                 "evidence": matched_text
-
             })
-
-    # Generate frontend indicators
 
     indicators = []
 
@@ -125,7 +132,9 @@ def build_frontend_fields(message, analysis_result):
         if not tactic:
             continue
 
-        tactic_evidence = evidence_by_tactic.get(tactic, [])
+        tactic_evidence = evidence_by_tactic.get(
+            tactic, []
+        )
 
         indicators.append({
 
@@ -143,8 +152,6 @@ def build_frontend_fields(message, analysis_result):
             )
 
         })
-
-    # Map safety recommendations
 
     recommended_actions = analysis_result.get(
         "recommendations", []
@@ -168,7 +175,7 @@ def build_frontend_fields(message, analysis_result):
 
 
 # ==========================================
-# 2. API: HEALTH CHECK
+# 7. API: HEALTH CHECK
 # ==========================================
 
 @app.route("/api/health", methods=["GET"])
@@ -184,7 +191,7 @@ def health():
 
 
 # ==========================================
-# 3. API: MESSAGE ANALYSIS
+# 8. API: MESSAGE ANALYSIS
 # ==========================================
 
 @app.route("/api/analyze", methods=["POST"])
@@ -192,61 +199,42 @@ def analyze():
 
     data = request.get_json(silent=True)
 
-    # Validate JSON
-
     if not isinstance(data, dict):
 
         return jsonify({
-
             "status": "error",
-
             "message": "Invalid JSON request."
-
         }), 400
 
     message = data.get("message")
 
     language = data.get("language", "en")
 
-    # Validate message
-
     if not isinstance(message, str) or not message.strip():
 
         return jsonify({
-
             "status": "error",
-
             "message": "Please provide a valid message."
-
         }), 400
 
     message = message.strip()
 
-    # Validate message length
-
     if len(message) > 5000:
 
         return jsonify({
-
             "status": "error",
-
             "message": "Message exceeds 5000 characters."
-
         }), 413
 
-    # Validate language
-
-    if not isinstance(language, str) or language not in ["en", "ms"]:
+    if (
+        not isinstance(language, str)
+        or language not in ["en", "ms"]
+    ):
 
         return jsonify({
-
             "status": "error",
-
             "message": "Unsupported language."
-
         }), 400
-
-    # Run real AI and hybrid analysis
 
     try:
 
@@ -262,11 +250,12 @@ def analyze():
 
             "language": language,
 
-            # Preserve original backend results
             **analysis_result,
 
-            # Add frontend-compatible results
-            **build_frontend_fields(message, analysis_result)
+            **build_frontend_fields(
+                message,
+                analysis_result
+            )
 
         }
 
@@ -275,11 +264,8 @@ def analyze():
     except (ValueError, TypeError) as error:
 
         return jsonify({
-
             "status": "error",
-
             "message": str(error)
-
         }), 400
 
     except Exception:
@@ -289,16 +275,13 @@ def analyze():
         )
 
         return jsonify({
-
             "status": "error",
-
             "message": "An internal error occurred during message analysis."
-
         }), 500
 
 
 # ==========================================
-# 4. GAME API: START QUIZ
+# 9. GAME API: START QUIZ
 # ==========================================
 
 @app.route("/api/game/quiz/start", methods=["POST"])
@@ -306,16 +289,11 @@ def start_game_quiz():
 
     data = request.get_json(silent=True)
 
-    # Validate JSON
-
     if not isinstance(data, dict):
 
         return jsonify({
-
             "status": "error",
-
             "message": "Invalid JSON request."
-
         }), 400
 
     language = data.get("language", "en")
@@ -349,11 +327,8 @@ def start_game_quiz():
     except (ValueError, TypeError) as error:
 
         return jsonify({
-
             "status": "error",
-
             "message": str(error)
-
         }), 400
 
     except Exception:
@@ -361,16 +336,13 @@ def start_game_quiz():
         app.logger.exception("Failed to start quiz.")
 
         return jsonify({
-
             "status": "error",
-
             "message": "An internal error occurred while starting the quiz."
-
         }), 500
 
 
 # ==========================================
-# 5. GAME API: SUBMIT QUIZ ANSWER
+# 10. GAME API: SUBMIT QUIZ ANSWER
 # ==========================================
 
 @app.route("/api/game/quiz/answer", methods=["POST"])
@@ -378,16 +350,11 @@ def answer_game_quiz():
 
     data = request.get_json(silent=True)
 
-    # Validate JSON
-
     if not isinstance(data, dict):
 
         return jsonify({
-
             "status": "error",
-
             "message": "Invalid JSON request."
-
         }), 400
 
     try:
@@ -413,11 +380,8 @@ def answer_game_quiz():
     except (ValueError, TypeError) as error:
 
         return jsonify({
-
             "status": "error",
-
             "message": str(error)
-
         }), 400
 
     except Exception:
@@ -425,16 +389,13 @@ def answer_game_quiz():
         app.logger.exception("Failed to submit quiz answer.")
 
         return jsonify({
-
             "status": "error",
-
             "message": "An internal error occurred while submitting the answer."
-
         }), 500
 
 
 # ==========================================
-# 6. GAME API: FINISH QUIZ
+# 11. GAME API: FINISH QUIZ
 # ==========================================
 
 @app.route("/api/game/quiz/finish", methods=["POST"])
@@ -442,24 +403,17 @@ def finish_game_quiz():
 
     data = request.get_json(silent=True)
 
-    # Validate JSON
-
     if not isinstance(data, dict):
 
         return jsonify({
-
             "status": "error",
-
             "message": "Invalid JSON request."
-
         }), 400
 
     try:
 
         result = finish_quiz(
-
             session_id=data.get("session_id")
-
         )
 
         return jsonify({
@@ -477,11 +431,8 @@ def finish_game_quiz():
     except (ValueError, TypeError) as error:
 
         return jsonify({
-
             "status": "error",
-
             "message": str(error)
-
         }), 400
 
     except Exception:
@@ -489,16 +440,13 @@ def finish_game_quiz():
         app.logger.exception("Failed to finish quiz.")
 
         return jsonify({
-
             "status": "error",
-
             "message": "An internal error occurred while finishing the quiz."
-
         }), 500
 
 
 # ==========================================
-# 5. BOT ARENA API - START GAME
+# 12. BOT ARENA API: START GAME
 # ==========================================
 
 @app.route("/api/game/arena/start", methods=["POST"])
@@ -538,11 +486,8 @@ def start_bot_arena():
     except (ValueError, TypeError) as error:
 
         return jsonify({
-
             "status": "error",
-
             "message": str(error)
-
         }), 400
 
     except Exception:
@@ -550,16 +495,13 @@ def start_bot_arena():
         app.logger.exception("Bot Arena start failed.")
 
         return jsonify({
-
             "status": "error",
-
             "message": "Unable to start Bot Arena."
-
         }), 500
 
 
 # ==========================================
-# 6. BOT ARENA API - SUBMIT ANSWER
+# 13. BOT ARENA API: SUBMIT ANSWER
 # ==========================================
 
 @app.route("/api/game/arena/answer", methods=["POST"])
@@ -570,11 +512,8 @@ def submit_bot_arena_answer():
     if not isinstance(data, dict):
 
         return jsonify({
-
             "status": "error",
-
             "message": "Invalid JSON request."
-
         }), 400
 
     try:
@@ -594,32 +533,76 @@ def submit_bot_arena_answer():
     except (ValueError, TypeError) as error:
 
         return jsonify({
-
             "status": "error",
-
             "message": str(error)
-
         }), 400
 
     except Exception:
 
-        app.logger.exception("Bot Arena answer submission failed.")
+        app.logger.exception(
+            "Bot Arena answer submission failed."
+        )
 
         return jsonify({
-
             "status": "error",
-
             "message": "Unable to submit Bot Arena answer."
-
         }), 500
 
 
 # ==========================================
-# 7. BOT ARENA API - FINISH GAME
+# 14. BOT ARENA API: FINISH GAME
 # ==========================================
 
 @app.route("/api/game/arena/finish", methods=["POST"])
 def finish_bot_arena():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+            "status": "error",
+            "message": "Invalid JSON request."
+        }), 400
+
+    try:
+
+        result = finish_arena(
+
+            session_id=data.get("session_id")
+
+        )
+
+        return jsonify(result), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
+
+    except Exception:
+
+        app.logger.exception(
+            "Bot Arena completion failed."
+        )
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to finish Bot Arena."
+        }), 500
+
+
+# ==========================================
+# 15. AI SCAM CHALLENGE API: START
+# ==========================================
+
+@app.route(
+    "/api/game/ai-challenge/start",
+    methods=["POST"]
+)
+def start_ai_challenge():
 
     data = request.get_json(silent=True)
 
@@ -635,7 +618,137 @@ def finish_bot_arena():
 
     try:
 
-        result = finish_arena(
+        result = start_challenge(
+
+            language=data.get("language", "en"),
+
+            difficulty=data.get("difficulty"),
+
+            scenario_count=data.get("scenario_count")
+
+        )
+
+        return jsonify({
+
+            "status": "success",
+
+            "message": "AI Scam Challenge started successfully.",
+
+            **result
+
+        }), 201
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception(
+            "AI Scam Challenge start failed."
+        )
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Unable to start AI Scam Challenge."
+
+        }), 500
+
+
+# ==========================================
+# 16. AI SCAM CHALLENGE API: SUBMIT ACTION
+# ==========================================
+
+@app.route(
+    "/api/game/ai-challenge/action",
+    methods=["POST"]
+)
+def submit_ai_challenge_action():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    try:
+
+        result = submit_challenge_action(
+
+            session_id=data.get("session_id"),
+
+            scenario_id=data.get("scenario_id"),
+
+            selected_action=data.get("selected_action")
+
+        )
+
+        return jsonify(result), 200
+
+    except (ValueError, TypeError) as error:
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": str(error)
+
+        }), 400
+
+    except Exception:
+
+        app.logger.exception(
+            "AI Scam Challenge action failed."
+        )
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Unable to submit AI Scam Challenge action."
+
+        }), 500
+
+
+# ==========================================
+# 17. AI SCAM CHALLENGE API: FINISH
+# ==========================================
+
+@app.route(
+    "/api/game/ai-challenge/finish",
+    methods=["POST"]
+)
+def finish_ai_challenge():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+
+            "status": "error",
+
+            "message": "Invalid JSON request."
+
+        }), 400
+
+    try:
+
+        result = finish_challenge(
 
             session_id=data.get("session_id")
 
@@ -655,18 +768,21 @@ def finish_bot_arena():
 
     except Exception:
 
-        app.logger.exception("Bot Arena completion failed.")
+        app.logger.exception(
+            "AI Scam Challenge completion failed."
+        )
 
         return jsonify({
 
             "status": "error",
 
-            "message": "Unable to finish Bot Arena."
+            "message": "Unable to finish AI Scam Challenge."
 
         }), 500
 
+
 # ==========================================
-# 7. RUN FLASK SERVER
+# 18. RUN FLASK SERVER
 # ==========================================
 
 if __name__ == "__main__":
