@@ -1,5 +1,14 @@
 // Set USE_MOCK to false once Member 2's Flask API is running.
-const API_CONFIG = { USE_MOCK: true, BASE_URL: "http://127.0.0.1:5000", TIMEOUT_MS: 15000, MOCK_DELAY_MS: 1800 };
+
+
+const API_CONFIG = {
+    USE_MOCK: window.SCAMPAUSE_USE_MOCK ?? true,
+    BASE_URL: window.SCAMPAUSE_API_BASE_URL || "https://scampause-api.onrender.com",
+    TIMEOUT_MS: 15000,
+    MOCK_DELAY_MS: 1800
+};
+
+
 // Dev switch: scanner.html?mock=0 uses the real API. ?api=URL is accepted for localhost only,
 // so a crafted link can never make the site send someone’s message to another server.
 (function () {
